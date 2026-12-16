@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Woodbloks – Plywood block wall system for architects, engineers and contractors</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Woodbloks is a plywood building-block wall system. Precision-cut blocks that lock together by hand, priced live per block.">
+<link rel="icon" href="media/logo-sm.webp">
+<style>
+  @font-face { font-family: 'WB Satoshi Black'; src: url('media/satoshi-black.woff2') format('woff2'); font-weight: 900; font-display: swap; }
+  :root {
+    --ink: #080808;
+    --grey: #6b6b6b;
+    --line: #e6e4df;
+    --paper: #faf8f2;
+    --soft: #f2efe7;
+    --pad: clamp(20px, 4vw, 68px);
+    --r: 24px;
+    --display: 'WB Satoshi Black', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
+    --body: Inter, 'Helvetica Neue', Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  img, video { display: block; max-width: 100%; }
+
+  /* Header */
+  .top { position: sticky; top: 0; z-index: 50; height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 var(--pad); background: rgba(250,248,242,.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); color: var(--ink); }
+  .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand img { width: 44px; height: auto; filter: invert(1); }
+  .brand span { font-family: var(--display); font-size: 18px; letter-spacing: .06em; }
+  .top nav { display: flex; align-items: center; gap: 28px; font-size: 14px; }
+  .top nav a { text-decoration: none; color: #4a4a47; }
+  .top nav a:hover { color: var(--ink); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 22px; border-radius: 999px; border: 1px solid var(--ink); background: var(--ink); color: #f7f7f3; font: 600 14px/1 var(--body); text-decoration: none; white-space: nowrap; cursor: pointer; }
+  .btn:hover { background: #2a2a28; border-color: #2a2a28; }
+  .btn.ghost { background: transparent; color: var(--ink); }
+  .btn.ghost:hover { background: var(--ink); color: #f7f7f3; }
+  .top .btn { color: #f7f7f3; padding: 10px 18px; }
+
+  /* Film */
+  .film { height: calc(100svh - 66px); min-height: 420px; background: var(--paper); position: relative; }
+  .film video { width: 100%; height: 100%; object-fit: contain; background: var(--paper); }
+  .skip { position: absolute; right: var(--pad); bottom: 28px; }
+
+  /* Headline */
+  .intro { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 5vw, 88px); align-items: center; padding: clamp(64px, 8vw, 128px) var(--pad) 0; }
+  .intro h1 { margin: 0; font-family: var(--display); font-weight: 900; font-size: clamp(44px, 5.6vw, 96px); line-height: .95; letter-spacing: -.02em; }
+  .intro p.sub { margin: 24px 0 0; max-width: 440px; color: #3d3d3a; font-size: clamp(17px, 1.35vw, 19px); }
+  .intro .ctas { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .frame { border-radius: var(--r); overflow: hidden; background: #111; }
+  .frame img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 55% 50%; }
+
+  /* Proof numbers */
+  .proof { display: grid; grid-template-columns: repeat(4, 1fr); margin: clamp(48px, 6vw, 96px) var(--pad) 0; border-top: 1px solid var(--line); }
+  .proof div { padding: 28px 24px 0 0; }
+  .proof b { display: block; font-family: var(--display); font-weight: 900; font-size: clamp(36px, 4.4vw, 64px); line-height: 1; letter-spacing: -.02em; }
+  .proof span { display: block; margin-top: 10px; color: var(--grey); font-size: 15px; max-width: 240px; }
+  .fine { margin: 18px var(--pad) 0; color: var(--grey); font-size: 12.5px; }
+
+  /* Feature sections */
+  section.feature { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 88px); align-items: center; padding: clamp(80px, 10vw, 160px) var(--pad) 0; }
+  section.feature.flip .media { order: 2; }
+  .media { border-radius: var(--r); overflow: hidden; background: var(--soft); }
+  .media img, .media video { width: 100%; height: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .eyebrow { margin: 0 0 18px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--grey); }
+  h2 { margin: 0; font-family: var(--display); font-weight: 900; font-size: clamp(40px, 5vw, 76px); line-height: .98; letter-spacing: -.02em; }
+  .feature p.lead { margin: 24px 0 0; max-width: 520px; color: #3d3d3a; font-size: clamp(17px, 1.35vw, 19px); }
+  .ticks { list-style: none; margin: 28px 0 0; padding: 0; max-width: 520px; border-top: 1px solid var(--line); }
+  .ticks li { padding: 14px 0; border-bottom: 1px solid var(--line); font-weight: 600; font-size: 15px; letter-spacing: .02em; display: flex; gap: 12px; align-items: center; }
+  .ticks li::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--ink); flex: none; }
+  .feature .ctas { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
+
+  /* roomX */
+  .roomx-card { border-radius: var(--r); background: var(--soft); aspect-ratio: 4 / 5; display: grid; place-items: center; position: relative; overflow: hidden; }
+  .roomx-grid { position: absolute; inset: 12%; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(6, 1fr); gap: 8px; }
+  .roomx-grid i { border-radius: 10px; background: #fff; border: 1px solid var(--line); }
+  .roomx-grid i.r { background: var(--ink); border-color: var(--ink); }
+  .roomx-grid i.g { background: #d9d6cd; border-color: #d9d6cd; }
+  .roomx-tag { position: absolute; left: 24px; bottom: 22px; font-family: var(--display); font-size: 28px; }
+  .draft { display: inline-block; margin-top: 14px; padding: 4px 10px; border-radius: 6px; background: #fff3c4; color: #5c4a00; font-size: 12px; font-weight: 600; }
+
+  /* Closing CTA */
+  .close { margin: clamp(80px, 10vw, 160px) var(--pad) 0; padding: clamp(48px, 7vw, 112px) clamp(24px, 5vw, 88px); border-radius: var(--r); background: var(--soft); color: var(--ink); display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: end; }
+  .close p { margin: 20px 0 0; color: #3d3d3a; max-width: 520px; }
+  .close .ctas { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+
+  footer { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 40px var(--pad) 48px; margin-top: 56px; border-top: 1px solid var(--line); color: var(--grey); font-size: 13px; letter-spacing: .02em; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+
+  @media (max-width: 860px) {
+    .top nav a:not(.btn) { display: none; }
+    .proof { grid-template-columns: 1fr 1fr; }
+    .proof div { padding-bottom: 8px; }
+    section.feature, .close { grid-template-columns: 1fr; }
+    section.feature.flip .media { order: 0; }
+    .media img, .media video, .roomx-card { aspect-ratio: 4 / 3; }
+    .intro { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  .tablet-stage { border-radius: var(--r); background: var(--soft); padding: clamp(28px, 5vw, 64px); display: grid; place-items: center; }
+  .tablet { width: min(100%, 440px); padding: 6px; border-radius: 26px; background: #121212; box-shadow: 0 0 0 1px #2a2a2a inset, 0 30px 60px -20px rgba(0,0,0,.35), 0 12px 24px -12px rgba(0,0,0,.25); }
+  .tablet video { border-radius: 20px; }
+  @keyframes wbPan { from { object-position: 22% 50%; } to { object-position: 78% 50%; } }
+  .pan { object-position: 22% 50%; }
+  .pan.go { animation: wbPan 7.5s linear forwards; }
+  @media (prefers-reduced-motion: reduce) { .pan.go { animation: none; } .pan { object-position: 50% 50%; } }
+  @keyframes wbPanZ { from { transform: scale(1.3) translateX(12%); } to { transform: scale(1.3) translateX(-12%); } }
+  .pan-z { transform: scale(1.3) translateX(12%); object-position: 50% 50%; }
+  .pan-z.go { animation: wbPanZ 6s linear forwards; }
+  @media (prefers-reduced-motion: reduce) { .pan-z, .pan-z.go { animation: none; transform: none; } }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  /* Audience split */
+  .who { padding: clamp(80px, 10vw, 160px) var(--pad) 0; }
+  .who-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; }
+  .who-head p { margin: 0; max-width: 420px; color: #3d3d3a; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+  .card { border: 1px solid var(--line); border-radius: var(--r); padding: 32px 28px; display: flex; flex-direction: column; background: var(--paper); }
+  .card h3 { margin: 0; font-family: var(--display); font-weight: 900; font-size: 30px; letter-spacing: -.01em; }
+  .card .for { margin: 10px 0 0; color: var(--grey); font-size: 15px; }
+  .card ul { list-style: none; margin: 22px 0 28px; padding: 0; border-top: 1px solid var(--line); flex: 1; }
+  .card li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .card .btn { align-self: flex-start; }
+
+  /* Spec table */
+  .spec { margin: 28px 0 0; max-width: 560px; border-top: 1px solid var(--line); }
+  .spec div { display: flex; justify-content: space-between; gap: 24px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .spec dt { color: var(--grey); }
+  .spec dd { margin: 0; font-weight: 600; text-align: right; }
+
+  /* Case */
+  .case { margin: clamp(80px, 10vw, 160px) var(--pad) 0; display: grid; grid-template-columns: 1.4fr 1fr; border-radius: var(--r); overflow: hidden; background: var(--soft); }
+  .case-media { position: relative; overflow: hidden; min-height: 420px; }
+  .case-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .case > div { padding: clamp(32px, 4vw, 64px); display: flex; flex-direction: column; justify-content: center; }
+  .case .nums { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; }
+  .case .nums b { display: block; font-family: var(--display); font-weight: 900; font-size: 44px; line-height: 1; }
+  .case .nums span { display: block; margin-top: 8px; color: var(--grey); font-size: 14px; }
+
+  .partners { margin: 40px var(--pad) 0; display: flex; gap: 12px 40px; flex-wrap: wrap; align-items: center; color: var(--grey); font-size: 14px; }
+  .partners b { color: var(--ink); font-weight: 600; }
+
+  @media (max-width: 860px) {
+    .cards, .case, .case .nums { grid-template-columns: 1fr; }
+    .case-media { min-height: 260px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#film" aria-label="Woodbloks, back to top"><img src="media/logo-sm.webp" alt=""><span>WOODBLOKS™</span></a>
+  <nav aria-label="Main">
+    <a href="#system">System</a>
+    <a href="#who">Who it's for</a>
+    <a href="#pilot">Pilot</a>
+    <a class="btn" href="#contact">Book a meeting</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- 1. Film -->
+  <section class="film" id="film" aria-label="Woodbloks wall assembly manual film">
+    <video src="media/wall-assembly.mp4" autoplay muted playsinline controls preload="auto" aria-label="Woodbloks wall assembly manual, 2 minutes 20 seconds"></video>
+    <a class="btn skip" href="#intro">Skip film
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></a>
+  </section>
+
+  <!-- 2. Headline + installer + proof -->
+  <section id="intro" aria-labelledby="intro-h">
+    <div class="intro">
+      <div>
+        <p class="eyebrow">Plywood block wall system</p>
+        <h1 id="intro-h">The fastest kit on the block.</h1>
+        <p class="sub">Precision-cut blocks that lock together by hand. Load-bearing walls, raised by your own crew.</p>
+        <div class="ctas">
+        <a class="btn" href="#contact">Book a meeting</a>
+        <a class="btn ghost" href="#system">See how it works</a>
+      </div>
+      </div>
+      <div class="frame"><img src="media/installer-wall.webp" alt="Installer in a Woodbloks hard hat fitting a plywood block into a Woodbloks wall"></div>
+    </div>
+
+    <div class="proof" role="list">
+      <div role="listitem"><b>2 days</b><span>wall shell of a 250 m² house, raised by the client's own crew</span></div>
+      <div role="listitem"><b>REI 30</b><span>full-scale fire test at DBI</span></div>
+      <div role="listitem"><b>U 0.14</b><span>W/m²K insulated wall, indicative*</span></div>
+      <div role="listitem"><b>€100</b><span>per block. One block is one m² of wall*</span></div>
+    </div>
+    <p class="fine">*Indicative manufacturer values and list price, excl. VAT. Final values and pricing depend on project specification, quantity and location.</p>
+  </section>
+
+  <!-- 3. System -->
+  <section class="feature" id="system" aria-labelledby="system-h">
+    <div class="media"><img class="pan" src="media/assembly.webp" alt="Woodbloks walls being assembled by hand on a concrete slab" loading="lazy"></div>
+    <div>
+      <p class="eyebrow">The system</p>
+      <h2 id="system-h">Block by block.<br>Assembled by hand.</h2>
+      <p class="lead">Woodbloks interlock with millimetre precision, snapping into place to create instant load-bearing walls, using nothing more than a mallet.</p>
+      <dl class="spec">
+        <div><dt>Material</dt><dd>18 mm Nordic spruce plywood</dd></div>
+        <div><dt>Grid</dt><dd>300 mm</dd></div>
+        <div><dt>Kit</dt><dd>3 blocks + 5 parts, 4 standard sizes</dd></div>
+        <div><dt>Assembly</dt><dd>Dry, self-locating. No crane, no specialists</dd></div>
+        <div><dt>Production</dt><dd>CNC-cut, under 1% waste</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 4. Audiences -->
+  <section class="who" id="who" aria-labelledby="who-h">
+    <div class="who-head">
+      <div><p class="eyebrow">Built for the whole team</p><h2 id="who-h">One system.<br>Three wins.</h2></div>
+    </div>
+    <div class="cards">
+      <article class="card" aria-labelledby="c-arch">
+        <h3 id="c-arch">Architects</h3>
+        <p class="for">Design freedom on a 300 mm grid.</p>
+        <ul>
+          <li>Any plan, built from four standard sizes</li>
+          <li>Installation holes on the grid, ready for services</li>
+          <li>Precision that holds the drawing on site</li>
+        </ul>
+      </article>
+      <article class="card" aria-labelledby="c-eng">
+        <h3 id="c-eng">Engineers</h3>
+        <p class="for">Load-bearing walls, engineered to Eurocode 5.</p>
+        <ul>
+          <li>Engineering partner Artelia</li>
+          <li>Full-scale fire test at DBI</li>
+          <li>Every block traceable by its digital ID</li>
+        </ul>
+      </article>
+      <article class="card" aria-labelledby="c-dev">
+        <h3 id="c-dev">Contractors</h3>
+        <p class="for">Fixed price per block.</p>
+        <ul>
+          <li>Wall shell up in days, not weeks</li>
+          <li>Your own crew, no specialist trades</li>
+          <li>Price known from the plan</li>
+        </ul>
+      </article>
+    </div>
+    <div class="ctas" style="margin-top:32px;display:flex;justify-content:center"><a class="btn" href="#contact">Book a meeting</a></div>
+  </section>
+
+  <!-- 5. Pilot -->
+  <section class="case" id="pilot" aria-labelledby="pilot-h">
+    <div class="case-media"><img class="pan pan-z" src="media/build.webp" alt="Woodbloks wall shell of the pilot house on its concrete slab, at sunset" loading="lazy"></div>
+    <div>
+      <p class="eyebrow">Pilot build · Kastorvej, Denmark</p>
+      <h2 id="pilot-h">One crew.<br>Two days.</h2>
+      <p class="lead" style="margin:20px 0 0;color:#3d3d3a">A 250 m² house, from cut list to wall shell. Raised by the client's own crew, with no specialist trades on site.</p>
+      <div class="nums">
+        <div><b>250 m²</b><span>house</span></div>
+        <div><b>250</b><span>blocks</span></div>
+        <div><b>2 days</b><span>to raise the wall shell</span></div>
+        <div><b>2</b><span>people</span></div>
+      </div>
+    </div>
+  </section>
+  <div class="partners"><span>Engineering partner <b>Artelia</b></span><span>Fire testing <b>DBI</b></span><span>Structural review <b>DANAKON</b></span></div>
+
+  <!-- 6. Digital ID -->
+  <section class="feature flip" id="digital-id" aria-labelledby="id-h">
+    <div class="media" style="background:#000"><video src="media/id-clip.mp4" autoplay muted loop playsinline preload="metadata" style="aspect-ratio:16/10;object-fit:cover" aria-label="Digital Product Pass: an RFID-tracked plywood block, phone app scan and full lifecycle ledger from manufacture to reuse"></video></div>
+    <div>
+      <p class="eyebrow">Digital ID</p>
+      <h2 id="id-h">Every block.<br>Has a story.</h2>
+      <p class="lead">Every building block is born with a unique digital identity, connecting its origin, material data, carbon footprint and history throughout its life.</p>
+    </div>
+  </section>
+
+  <!-- 7. roomX -->
+  <section class="feature" id="roomx" aria-labelledby="roomx-h">
+    <div class="tablet-stage"><div class="tablet"><video src="media/roomx-loop.mp4" autoplay muted loop playsinline preload="metadata" style="display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#fff" aria-label="roomX on screen: rooms dragged in one by one, from kitchen to office, forming a 130 m² floor plan with the floor area counted live"></video></div></div>
+    <div>
+      <p class="eyebrow">roomX · for your buyers</p>
+      <h2 id="roomx-h">Plan a home<br>in seconds.</h2>
+      <p class="lead">Your customers drag rooms onto the screen. Walls, doors and windows follow, and the floor area counts up as they plan. One click turns the layout into a Woodbloks construction, checked against the block system.</p>
+      <div class="ctas"><a class="btn ghost" href="https://roomx.woodbloks.com">Try roomX
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+    </div>
+  </section>
+
+  <!-- 8. Contact -->
+  <section class="close" id="contact" aria-labelledby="contact-h">
+    <div>
+      <h2 id="contact-h">Let's look at<br>your project.</h2>
+      <p>Send drawings or a brief. We come back with a block count, a price and a build programme.</p>
+    </div>
+    <div class="ctas">
+      <a class="btn" href="mailto:hello@woodbloks.com?subject=Meeting%20request">Book a meeting</a>
+      <a class="btn ghost" href="tel:+4520336911">+45 20 33 69 11</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>Woodbloks ApS · Krakasvej 11B, 3400 Hillerød, Denmark · Patent pending</span>
+  <span><a href="mailto:hello@woodbloks.com">hello@woodbloks.com</a> · <a href="tel:+4520336911">+45 20 33 69 11</a></span>
+</footer>
+
+<script>
+{
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const el = e.target;
+    if (e.isIntersecting) { el.classList.remove('go'); void el.offsetWidth; el.classList.add('go'); }
+    else el.classList.remove('go');
+  }), { threshold: 0.3 });
+  document.querySelectorAll('.pan').forEach(el => io.observe(el));
+}
+</script>
+</body>
+</html>
