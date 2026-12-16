@@ -116,7 +116,7 @@
   h1, h2, h3 { text-wrap: balance; }
   p { text-wrap: pretty; }
   /* Audience split */
-  .who { padding: clamp(80px, 10vw, 160px) var(--pad) 0; }
+  .who { margin: clamp(80px, 10vw, 160px) var(--pad) 0; padding: clamp(40px, 6vw, 88px) clamp(20px, 4vw, 64px); border-radius: var(--r); background: var(--soft); }
   .who-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; }
   .who-head p { margin: 0; max-width: 420px; color: #3d3d3a; }
   .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
@@ -213,11 +213,12 @@
     <div class="cards">
       <article class="card" aria-labelledby="c-arch">
         <h3 id="c-arch">Architects</h3>
-        <p class="for">Design freedom on a 300 mm grid.</p>
+        <p class="for">Design freedom on a 30 cm grid.</p>
         <ul>
           <li>Any plan, built from four standard sizes</li>
           <li>Installation holes on the grid, ready for services</li>
           <li>Precision that holds the drawing on site</li>
+          <li>Preliminary report generated from roomX</li>
         </ul>
       </article>
       <article class="card" aria-labelledby="c-eng">
@@ -261,7 +262,7 @@
 
   <!-- 6. Digital ID -->
   <section class="feature flip" id="digital-id" aria-labelledby="id-h">
-    <div class="media" style="background:#000"><video src="media/id-clip.mp4" autoplay muted loop playsinline preload="metadata" style="aspect-ratio:16/10;object-fit:cover" aria-label="Digital Product Pass: an RFID-tracked plywood block, phone app scan and full lifecycle ledger from manufacture to reuse"></video></div>
+    <div class="media"><img src="media/digital-id-scan.jpg" alt="Installer in a white hard hat scanning a Woodbloks wall block with a phone" style="aspect-ratio:4/3;object-fit:cover"></div>
     <div>
       <p class="eyebrow">Digital ID</p>
       <h2 id="id-h">Every block.<br>Has a story.</h2>
