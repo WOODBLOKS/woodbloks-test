@@ -3,7 +3,7 @@
 const DA = {
   // browser tab and search result
   "Woodbloks – Engineered wood wall system for architects, engineers and contractors": "Woodbloks – Vægsystem i træ til arkitekter, ingeniører og entreprenører",
-  "Woodbloks is an engineered wood building-block wall system. Precision-cut blocks that lock together by hand, priced live per block.": "Woodbloks er et vægsystem af byggeklodser i træ. Præcisionsskårne blokke, der låses sammen i hånden, med løbende pris pr. blok.",
+  "Woodbloks is an engineered wood building-block wall system. Precision-cut blocks that lock together by hand, priced live per block.": "Woodbloks er et vægsystem af byggeklodser i træ. Præcisionsskårne blokke, der låses sammen med håndkraft, med løbende pris pr. blok.",
 
   // top bar
   "System": "Systemet",
@@ -18,7 +18,7 @@ const DA = {
   "The fastest kit on the block.": "Det hurtigste byggesæt på pladsen.",
   "Fire-tested. Self-aligning. Instantly load-bearing.": "Brandtestet. Selvjusterende. Bærende med det samme.",
   "Precision timber walls any crew can": "Præcise trævægge, som ethvert sjak kan",
-  "assemble by hand.": "samle i hånden.",
+  "assemble by hand.": "samle med håndkraft.",
   "See how it works": "Se hvordan det virker",
   "Installer in a white hard hat fitting a plywood block into a Woodbloks wall": "Montør med hvid hjelm sætter en krydsfinerblok i en Woodbloks-væg",
 
@@ -37,7 +37,7 @@ const DA = {
   // the system
   "The system": "Systemet",
   "Block by block.": "Blok for blok.",
-  "Assembled by hand.": "Samlet i hånden.",
+  "Assembled by hand.": "Samlet med håndkraft.",
   "Woodbloks interlock with millimetre precision, snapping into place to create instant load-bearing walls.": "Woodbloks griber ind i hinanden med millimeterpræcision og klikker på plads, så væggen er bærende med det samme.",
   "Production": "Produktion",
   "CNC manufactured": "CNC-fremstillet",
@@ -47,7 +47,7 @@ const DA = {
   "Block weight": "Vægt pr. blok",
   "Insulation": "Isolering",
   "Blow-in": "Indblæst",
-  "Woodbloks walls being assembled by hand on a concrete slab": "Woodbloks-vægge samles i hånden på en betonplade",
+  "Woodbloks walls being assembled by hand on a concrete slab": "Woodbloks-vægge samles med håndkraft på en betonplade",
 
   // roomX
   "roomX · for your buyers": "roomX · til dine købere",
