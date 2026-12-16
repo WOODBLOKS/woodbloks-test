@@ -17,7 +17,7 @@ const DA = {
   // top of the page
   "Engineered wood wall system": "Vægsystem i træ",
   "The fastest kit on the block.": "Den bedste blok på byggepladsen",
-  "Fire-tested. Self-aligning. Instantly load-bearing.": "Brandtestet. Selvjusterende. Bærende med det samme.",
+  "Fire-tested. Interlocking. Instantly load-bearing blocks.": "Brandtestede blokke, der klikker sammen. Bærende med det samme.",
   "Precision timber walls any crew can": "Præcise trævægge, som ethvert sjak",
   "assemble by hand.": "selv kan samle.",
   "See how it works": "Sådan virker det",
