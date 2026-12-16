@@ -73,7 +73,7 @@ const DA = {
   "Design freedom on a 30 cm grid.": "Tegn frit i et 30 cm-modul.",
   "Modular design - endless configurations": "Modulopbygget - uendelige muligheder",
   "Precision that holds the drawing on site": "Bygges præcist som tegnet",
-  "Woodbloks plugin for your native software": "Woodbloks-plugin til dit tegneprogram",
+  "3D plugin with real blocks - priced as you draw": "3D-plugin med rigtige blokke og priser",
   "Engineers": "Ingeniører",
   "Load-bearing walls, engineered to Eurocode 5.": "Bærende vægge, dimensioneret efter Eurocode 5.",
   "3 Storey structural capacity": "Bæreevne til 3 etager",
