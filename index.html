@@ -54,7 +54,7 @@
   /* Headline */
   .intro { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 5vw, 88px); align-items: center; padding: clamp(64px, 8vw, 128px) var(--pad) 0; }
   .intro h1 { margin: 0; font-family: var(--display); font-weight: 900; font-size: clamp(44px, 5.6vw, 96px); line-height: .95; letter-spacing: -.02em; }
-  .intro p.sub { margin: 24px 0 0; max-width: 440px; color: #3d3d3a; font-size: clamp(17px, 1.35vw, 19px); }
+  .intro p.sub { margin: 24px 0 0; max-width: 540px; color: #3d3d3a; font-size: clamp(17px, 1.35vw, 19px); }
   .intro .ctas { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
   .frame { border-radius: var(--r); overflow: hidden; background: var(--soft); }
   .frame img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 42% 50%; }
@@ -148,8 +148,8 @@
   .case .nums b { display: block; font-family: var(--display); font-weight: 900; font-size: 44px; line-height: 1; }
   .case .nums span { display: block; margin-top: 8px; color: var(--grey); font-size: 14px; }
 
-  .partners { margin: 40px var(--pad) 0; display: flex; gap: 12px 40px; flex-wrap: wrap; align-items: center; color: var(--grey); font-size: 14px; }
-  .partners b { color: var(--ink); font-weight: 600; }
+  .allies { padding: clamp(80px, 10vw, 160px) var(--pad) 0; }
+  .allies .card .does { margin: 22px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; }
 
   @media (max-width: 860px) {
     .cards, .case, .case .nums { grid-template-columns: 1fr; }
@@ -177,7 +177,7 @@
       <div>
         <p class="eyebrow">Engineered wood wall system</p>
         <h1 id="intro-h">The fastest kit on the block.</h1>
-        <p class="sub">Fire-tested. Self-aligning. Instantly load-bearing.<br>Precision timber walls any crew can assemble by hand.</p>
+        <p class="sub">Fire-tested. Self-aligning. Instantly load-bearing.<br>Precision timber walls any crew can <span style="white-space:nowrap">assemble by hand.</span></p>
         <div class="ctas">
         <a class="btn" href="#contact">Book a meeting</a>
         <a class="btn ghost" href="#film">See how it works</a>
@@ -269,7 +269,6 @@
       </div>
     </div>
   </section>
-  <div class="partners"><span>Engineering partner <b>Artelia</b></span><span>Supply chain partner <b>PERI Group</b></span><span>Insulation partner <b>Saint-Gobain</b></span></div>
 
   <!-- 6. Digital ID -->
   <section class="feature flip" id="digital-id" aria-labelledby="id-h">
@@ -290,6 +289,17 @@
       <p class="lead">Your customers drag rooms onto the screen. Walls, doors and windows follow, and the floor area counts up as they plan. One click turns the layout into a Woodbloks construction, checked against the block system.</p>
       <div class="ctas"><a class="btn ghost" href="https://roomx.woodbloks.com">Try roomX
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+    </div>
+  </section>
+
+  <!-- Partners -->
+  <section class="allies" id="partners" aria-labelledby="partners-h">
+    <p class="eyebrow">Partners</p>
+    <h2 id="partners-h">Built with<br>strong partners.</h2>
+    <div class="cards">
+      <article class="card"><h3>Artelia</h3><p class="for">Engineering partner</p><p class="does">Structural engineering to Eurocode 5.</p></article>
+      <article class="card"><h3>PERI Group</h3><p class="for">Supply chain partner</p><p class="does">Supplies construction grade plywood.</p></article>
+      <article class="card"><h3>Saint-Gobain</h3><p class="for">Insulation partner</p><p class="does">Blow-in insulation.</p></article>
     </div>
   </section>
 
