@@ -39,7 +39,7 @@
   .top { position: sticky; top: 0; z-index: 50; height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 var(--pad); background: rgba(250,248,242,.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); color: var(--ink); }
   .brand { display: inline-flex; align-items: center; gap: 13px; text-decoration: none; }
   .brand img { width: 55px; height: auto; filter: invert(1); }
-  .brand span { font-family: var(--display); font-size: 26px; letter-spacing: -.02em; }
+  .brand span { font-family: var(--display); font-size: 22px; letter-spacing: 0; }
   .top nav { display: flex; align-items: center; gap: 28px; font-size: 14px; }
   .top nav a { text-decoration: none; color: #4a4a47; }
   .top nav a:hover { color: var(--ink); }
@@ -148,7 +148,7 @@
   @media (max-width: 480px) {
     .brand { gap: 10px; }
     .brand img { width: 44px; }
-    .brand span { font-size: 21px; }
+    .brand span { font-size: 18px; }
     .top .btn { padding: 9px 14px; font-size: 13px; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -162,7 +162,7 @@
 <body>
 
 <header class="top">
-  <a class="brand" href="#intro" aria-label="Woodbloks, back to top"><img src="media/logo-sm.webp" alt=""><span>woodbloks</span></a>
+  <a class="brand" href="#intro" aria-label="Woodbloks, back to top"><img src="media/logo-sm.webp" alt=""><span>WOODBLOKS</span></a>
   <nav aria-label="Main">
     <a href="#system">System</a>
     <a href="#who">Who it's for</a>
