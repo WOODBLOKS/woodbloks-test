@@ -18,8 +18,8 @@ const DA = {
   "Engineered wood wall system": "Vægsystem i træ",
   "The fastest kit on the block.": "Den bedste blok på byggepladsen",
   "Fire-tested. Self-aligning. Instantly load-bearing.": "Brandtestet. Selvjusterende. Bærende med det samme.",
-  "Precision timber walls any crew can": "Præcise trævægge, som ethvert sjak kan",
-  "assemble by hand.": "samle med håndkraft.",
+  "Precision timber walls any crew can": "Præcise trævægge, som ethvert sjak",
+  "assemble by hand.": "selv kan samle.",
   "See how it works": "Sådan virker det",
   "Installer in a white hard hat fitting a plywood block into a Woodbloks wall": "Montør med hvid hjelm sætter en krydsfinerblok i en Woodbloks-væg",
 
@@ -37,8 +37,8 @@ const DA = {
 
   // the system
   "The system": "Systemet",
-  "Block by block.": "Blok på blok.",
-  "Assembled by hand.": "Samlet med håndkraft",
+  "Block by block.": "Stablet i forbandt.",
+  "Assembled by hand.": "Blok på blok",
   "Woodbloks interlock with millimetre precision, snapping into place to create instant load-bearing walls.": "Blokkene griber ind i hinanden på millimeteren og klikker på plads. Så står der en bærende væg.",
   "Production": "Produktion",
   "CNC manufactured": "CNC-fræset",
