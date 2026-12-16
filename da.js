@@ -27,6 +27,7 @@ const DA = {
   "Wall assembly manual": "Montagevejledning",
   "See how": "Sådan",
   "it works.": "virker det",
+  "From foundation to roof in 8 steps.": "Fra fundament til tag i 8 trin.",
   "Woodbloks wall assembly manual, 2 minutes 20 seconds. Select to play or pause": "Woodbloks montagevejledning for vægge, 2 minutter og 20 sekunder. Tryk for at afspille eller sætte på pause",
   "Play": "Afspil",
   "Pause": "Pause",
