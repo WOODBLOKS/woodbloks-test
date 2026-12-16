@@ -41,9 +41,15 @@
   .top .btn { color: #f7f7f3; padding: 10px 18px; }
 
   /* Film */
-  .film { height: calc(100svh - 66px); min-height: 420px; background: var(--paper); position: relative; }
-  .film video { width: 100%; height: 100%; object-fit: contain; background: var(--paper); }
-  .skip { position: absolute; right: var(--pad); bottom: 28px; }
+  .film-wrap { padding: clamp(80px, 10vw, 160px) var(--pad) 0; }
+  .film-wrap h2 { margin-bottom: 32px; }
+  .film { aspect-ratio: 16 / 9; max-height: calc(100svh - 66px); border-radius: var(--r); overflow: hidden; background: var(--paper); position: relative; isolation: isolate; }
+  /* tints the film's own paper background to the same beige as the picture panels */
+  .film::after { content: ""; position: absolute; inset: 0; background: #f7f6f3; mix-blend-mode: multiply; pointer-events: none; }
+  .film video { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--paper); cursor: pointer; }
+  .film-ctl { position: absolute; right: 14px; bottom: 14px; z-index: 1; display: flex; gap: 8px; }
+  .film-ctl .btn { padding: 9px 14px; font-size: 13px; background: #e4e0d4; border-color: #e4e0d4; color: var(--ink); }
+  @media (max-width: 600px) { .film-ctl { right: 6px; bottom: 6px; gap: 4px; } .film-ctl .btn { padding: 6px 9px; font-size: 11px; } }
 
   /* Headline */
   .intro { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 5vw, 88px); align-items: center; padding: clamp(64px, 8vw, 128px) var(--pad) 0; }
@@ -154,7 +160,7 @@
 <body>
 
 <header class="top">
-  <a class="brand" href="#film" aria-label="Woodbloks, back to top"><img src="media/logo-sm.webp" alt=""><span>WOODBLOKS™</span></a>
+  <a class="brand" href="#intro" aria-label="Woodbloks, back to top"><img src="media/logo-sm.webp" alt=""><span>WOODBLOKS™</span></a>
   <nav aria-label="Main">
     <a href="#system">System</a>
     <a href="#who">Who it's for</a>
@@ -165,13 +171,6 @@
 
 <main>
 
-  <!-- 1. Film -->
-  <section class="film" id="film" aria-label="Woodbloks wall assembly manual film">
-    <video src="media/wall-assembly.mp4" autoplay muted playsinline controls preload="auto" aria-label="Woodbloks wall assembly manual, 2 minutes 20 seconds"></video>
-    <a class="btn skip" href="#intro">Skip film
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></a>
-  </section>
-
   <!-- 2. Headline + installer + proof -->
   <section id="intro" aria-labelledby="intro-h">
     <div class="intro">
@@ -181,10 +180,22 @@
         <p class="sub">Fire-tested. Self-aligning. Instantly load-bearing.<br>Precision timber walls any crew can assemble by hand.</p>
         <div class="ctas">
         <a class="btn" href="#contact">Book a meeting</a>
-        <a class="btn ghost" href="#system">See how it works</a>
+        <a class="btn ghost" href="#film">See how it works</a>
       </div>
       </div>
       <div class="frame"><img src="media/installer-wall-light-2.jpg" alt="Installer in a white hard hat fitting a plywood block into a Woodbloks wall"></div>
+    </div>
+  </section>
+
+  <!-- Film: plays when scrolled into view -->
+  <section class="film-wrap" id="film" aria-labelledby="film-h">
+    <h2 id="film-h">See how<br>it works.</h2>
+    <div class="film">
+      <video src="media/wall-assembly.mp4" playsinline preload="metadata" tabindex="0" aria-label="Woodbloks wall assembly manual, 2 minutes 20 seconds. Select to play or pause"></video>
+      <div class="film-ctl">
+        <button class="btn ghost play" type="button">Play</button>
+        <button class="btn ghost sound" type="button">Turn on sound</button>
+      </div>
     </div>
   </section>
 
@@ -216,18 +227,17 @@
         <p class="for">Design freedom on a 30 cm grid.</p>
         <ul>
           <li>Any plan, built from four standard sizes</li>
-          <li>Installation holes on the grid, ready for services</li>
           <li>Precision that holds the drawing on site</li>
-          <li>Preliminary report generated from roomX</li>
+          <li>Woodbloks plugin for your native software</li>
         </ul>
       </article>
       <article class="card" aria-labelledby="c-eng">
         <h3 id="c-eng">Engineers</h3>
         <p class="for">Load-bearing walls, engineered to Eurocode 5.</p>
         <ul>
-          <li>Engineering partner Artelia</li>
+          <li>3 Storey structural capacity</li>
           <li>Fire tested at DBI. Classification pending</li>
-          <li>Every block traceable by its digital ID</li>
+          <li>Preliminary report generated from roomX</li>
         </ul>
       </article>
       <article class="card" aria-labelledby="c-dev">
@@ -236,6 +246,7 @@
         <ul>
           <li>Wall shell up in days, not weeks</li>
           <li>Your own crew, no specialist trades</li>
+          <li>Installation holes on the grid, ready for services</li>
           <li>Price known from the plan</li>
         </ul>
       </article>
@@ -258,7 +269,7 @@
       </div>
     </div>
   </section>
-  <div class="partners"><span>Engineering partner <b>Artelia</b></span><span>Fire testing <b>DBI</b></span><span>Supply chain <b>PERI Group</b></span></div>
+  <div class="partners"><span>Engineering partner <b>Artelia</b></span><span>Supply chain partner <b>PERI Group</b></span><span>Insulation partner <b>Saint-Gobain</b></span></div>
 
   <!-- 6. Digital ID -->
   <section class="feature flip" id="digital-id" aria-labelledby="id-h">
@@ -309,6 +320,51 @@
     else el.classList.remove('go');
   }), { threshold: 0.3 });
   document.querySelectorAll('.pan').forEach(el => io.observe(el));
+}
+{
+  // The film starts when it is scrolled into view, with sound if the browser allows it.
+  const film = document.querySelector('.film video');
+  const soundBtn = document.querySelector('.film .sound');
+  const playBtn = document.querySelector('.film .play');
+  let started = false, pausedByScroll = false, inView = false, refused = false, timer;
+  // if the browser refuses sound, play silently; the sound button turns it on
+  const play = () => film.play().catch(() => {
+    if (!film.muted) { film.muted = true; refused = true; film.play().catch(() => {}); }
+  });
+  const start = () => { started = true; film.muted = false; play(); };
+  new IntersectionObserver(es => es.forEach(e => {
+    inView = e.intersectionRatio >= 0.5;
+    clearTimeout(timer);
+    if (inView) {
+      // short wait, so scrolling past does not start it
+      timer = setTimeout(() => {
+        if (!started) start();
+        else if (pausedByScroll) { pausedByScroll = false; play(); }
+      }, 500);
+    } else if (!film.paused) { pausedByScroll = true; film.pause(); }
+  }), { threshold: [0, 0.5] }).observe(film);
+  const toggle = () => {
+    if (!film.paused) return film.pause();
+    pausedByScroll = false;
+    started ? play() : start();
+  };
+  playBtn.addEventListener('click', toggle);
+  film.addEventListener('click', toggle);
+  film.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } });
+  soundBtn.addEventListener('click', () => {
+    if (!film.muted) { film.muted = true; return; }
+    film.muted = false;
+    // the first time sound is turned on after a silent start, begin from the top
+    if (refused) { refused = false; film.currentTime = 0; }
+    started = true;
+    play();
+  });
+  const labels = () => {
+    playBtn.textContent = film.paused ? 'Play' : 'Pause';
+    soundBtn.textContent = film.muted ? 'Turn on sound' : 'Mute';
+  };
+  ['play', 'pause', 'volumechange'].forEach(n => film.addEventListener(n, labels));
+  labels();
 }
 </script>
 </body>
