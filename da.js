@@ -4,7 +4,7 @@
 const DA = {
   // browser tab and search result
   "Woodbloks – Engineered wood wall system for architects, engineers and contractors": "Woodbloks – Vægsystem i træ til arkitekter, ingeniører og entreprenører",
-  "Woodbloks is an engineered wood building-block wall system. Precision-cut blocks that lock together by hand, priced live per block.": "Woodbloks er et byggesystem i træ til vægge. Præcist udskårne blokke, der samles med håndkraft og prissættes blok for blok.",
+  "Woodbloks is an engineered wood building-block wall system. Precision-cut blocks that lock together by hand, priced live per block.": "Woodbloks er et byggesystem i træ til vægge. Præcist udskårne blokke, der klikker sammen og prissættes blok for blok.",
 
   // top bar
   "System": "Systemet",
@@ -48,7 +48,7 @@ const DA = {
   "Block weight": "Vægt pr. blok",
   "Insulation": "Isolering",
   "Blow-in": "Indblæst",
-  "Woodbloks walls being assembled by hand on a concrete slab": "Woodbloks-vægge samles med håndkraft på et betondæk",
+  "Woodbloks walls being assembled by hand on a concrete slab": "Woodbloks-vægge samles på et betondæk",
 
   // roomX
   "roomX · for your buyers": "roomX · til dine kunder",
