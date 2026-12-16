@@ -66,7 +66,7 @@ const DA = {
   "Installer in a white hard hat scanning a Woodbloks wall block with a phone": "Montør med hvid hjelm scanner en Woodbloks-blok med sin telefon",
 
   // the three cards
-  "Built for the whole team": "Til hele holdet",
+  "Built for the whole team": "Til hele teamet",
   "One system.": "Ét system.",
   "Three wins.": "Tre fag vinder",
   "Architects": "Arkitekter",
