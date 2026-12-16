@@ -67,7 +67,7 @@ const DA = {
 
   // the three cards
   "Built for the whole team": "Til hele teamet",
-  "One system.": "Ét system.",
+  "One system.": "Et samlet system.",
   "Three wins.": "Tre fag vinder",
   "Architects": "Arkitekter",
   "Design freedom on a 30 cm grid.": "Tegn frit i et 30 cm-modul.",
@@ -105,7 +105,7 @@ const DA = {
   "Engineering partner": "Rådgivende ingeniør",
   "Structural engineering to Eurocode 5. LCA and EPD.": "Statik efter Eurocode 5. LCA og EPD.",
   "Supply chain partner": "Leverandørpartner",
-  "Supplies construction grade plywood.": "Leverer konstruktionskrydsfiner.",
+  "Supplies construction grade plywood.": "Global leverandør af konstruktions-krydsfiner.",
   "Insulation partner": "Isoleringspartner",
   "Certified blow-in installer network.": "Netværk af certificerede indblæsningsfirmaer.",
 
