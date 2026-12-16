@@ -13,10 +13,13 @@
     --ink: #080808;
     --grey: #6b6b6b;
     --line: #e6e4df;
+    --line-soft: #dcd8cc;
     --paper: #faf8f2;
     --soft: #f2efe7;
     --pad: clamp(20px, 4vw, 68px);
     --r: 24px;
+    --space: clamp(80px, 9vw, 136px);
+    --gap: clamp(32px, 5vw, 88px);
     --display: 'WB Satoshi Black', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
     --body: Inter, 'Helvetica Neue', Arial, sans-serif;
   }
@@ -25,6 +28,10 @@
   body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
   a { color: inherit; }
   img, video { display: block; max-width: 100%; }
+
+  /* One set of rules for every section:
+     paper page, beige (--soft) for every picture panel and card, no outlines,
+     one corner radius, one space between sections, one headline size. */
 
   /* Header */
   .top { position: sticky; top: 0; z-index: 50; height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 var(--pad); background: rgba(250,248,242,.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); color: var(--ink); }
@@ -40,18 +47,21 @@
   .btn.ghost:hover { background: var(--ink); color: #f7f7f3; }
   .top .btn { color: #f7f7f3; padding: 10px 18px; }
 
-  /* Film */
-  .film-wrap { padding: clamp(80px, 10vw, 160px) var(--pad) 0; }
-  .film-wrap h2 { margin-bottom: 32px; }
-  .film { aspect-ratio: 16 / 9; max-height: calc(100svh - 66px); border-radius: var(--r); overflow: hidden; background: var(--paper); position: relative; isolation: isolate; }
-  /* tints the film's own paper background to the same beige as the picture panels */
-  .film::after { content: ""; position: absolute; inset: 0; background: #f7f6f3; mix-blend-mode: multiply; pointer-events: none; }
-  .film video { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--paper); cursor: pointer; }
-  .film-ctl { position: absolute; right: 14px; bottom: 14px; z-index: 1; display: flex; gap: 8px; }
-  .film-ctl .btn { padding: 9px 14px; font-size: 13px; background: #e4e0d4; border-color: #e4e0d4; color: var(--ink); }
-  @media (max-width: 600px) { .film-ctl { right: 6px; bottom: 6px; gap: 4px; } .film-ctl .btn { padding: 6px 9px; font-size: 11px; } }
+  /* Type */
+  h1, h2, h3 { font-family: var(--display); font-weight: 900; letter-spacing: -.02em; text-wrap: balance; }
+  h1 { margin: 0; font-size: clamp(44px, 5.6vw, 96px); line-height: .95; }
+  h2 { margin: 0; font-size: clamp(36px, 3.7vw, 60px); line-height: .98; }
+  h3 { margin: 0; font-size: clamp(21px, 1.75vw, 26px); line-height: 1.1; }
+  p { text-wrap: pretty; }
+  .eyebrow { margin: 0 0 18px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--grey); }
+  .lead { margin: 24px 0 0; max-width: 540px; color: #3d3d3a; font-size: clamp(17px, 1.35vw, 19px); }
+  .ctas { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
 
-  /* Headline */
+  /* Sections */
+  main > section { padding: var(--space) var(--pad) 0; }
+  main > section#intro { padding: 0; }
+
+  /* Top of the page (unchanged); the sections below follow its proportions */
   .intro { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 5vw, 88px); align-items: center; padding: clamp(64px, 8vw, 128px) var(--pad) 0; }
   .intro h1 { margin: 0; font-family: var(--display); font-weight: 900; font-size: clamp(44px, 5.6vw, 96px); line-height: .95; letter-spacing: -.02em; }
   .intro p.sub { margin: 24px 0 0; max-width: 540px; color: #3d3d3a; font-size: clamp(17px, 1.35vw, 19px); }
@@ -59,101 +69,91 @@
   .frame { border-radius: var(--r); overflow: hidden; background: var(--soft); }
   .frame img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 42% 50%; }
 
-  /* Proof numbers */
-  .proof { display: grid; grid-template-columns: repeat(4, 1fr); margin: clamp(48px, 6vw, 96px) var(--pad) 0; border-top: 1px solid var(--line); }
-  .proof div { padding: 28px 24px 0 0; }
-  .proof b { display: block; font-family: var(--display); font-weight: 900; font-size: clamp(36px, 4.4vw, 64px); line-height: 1; letter-spacing: -.02em; }
-  .proof span { display: block; margin-top: 10px; color: var(--grey); font-size: 15px; max-width: 240px; }
-  .fine { margin: 18px var(--pad) 0; color: var(--grey); font-size: 12.5px; }
+  /* Text on one side, picture panel on the other; sides take turns down the page */
+  .split { display: grid; grid-template-columns: 5fr 7fr; gap: var(--gap); align-items: center; }
+  .split.left { grid-template-columns: 7fr 5fr; }
+  .split.left > .media { order: -1; }
+  .media { position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: var(--r); overflow: hidden; background: var(--soft); }
+  .media > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
-  /* Feature sections */
-  section.feature { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 88px); align-items: center; padding: clamp(80px, 10vw, 160px) var(--pad) 0; }
-  section.feature.flip .media { order: 2; }
-  .media { border-radius: var(--r); overflow: hidden; background: var(--soft); }
-  .media img, .media video { width: 100%; height: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-  .eyebrow { margin: 0 0 18px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--grey); }
-  h2 { margin: 0; font-family: var(--display); font-weight: 900; font-size: clamp(40px, 5vw, 76px); line-height: .98; letter-spacing: -.02em; }
-  .feature p.lead { margin: 24px 0 0; max-width: 520px; color: #3d3d3a; font-size: clamp(17px, 1.35vw, 19px); }
-  .ticks { list-style: none; margin: 28px 0 0; padding: 0; max-width: 520px; border-top: 1px solid var(--line); }
-  .ticks li { padding: 14px 0; border-bottom: 1px solid var(--line); font-weight: 600; font-size: 15px; letter-spacing: .02em; display: flex; gap: 12px; align-items: center; }
-  .ticks li::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--ink); flex: none; }
-  .feature .ctas { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
+  /* Film: sits in the same panel as the pictures */
+  .film { background: var(--paper); isolation: isolate; }
+  /* tints the film's own paper background to the panel beige */
+  .film::after { content: ""; position: absolute; inset: 0; background: #f7f6f3; mix-blend-mode: multiply; pointer-events: none; }
+  .film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--paper); cursor: pointer; }
+  .film-ctl { position: absolute; right: 10px; bottom: 10px; z-index: 1; display: flex; gap: 6px; }
+  .film-ctl .btn { padding: 7px 11px; font-size: 12px; background: #e4e0d4; border-color: #e4e0d4; color: var(--ink); }
+  .film:fullscreen { aspect-ratio: auto; height: 100%; border-radius: 0; }
+  .film:fullscreen .film-ctl { right: 24px; bottom: 24px; gap: 8px; }
+  .film:fullscreen .film-ctl .btn { padding: 10px 16px; font-size: 14px; }
 
-  /* roomX */
-  .roomx-card { border-radius: var(--r); background: var(--soft); aspect-ratio: 4 / 5; display: grid; place-items: center; position: relative; overflow: hidden; }
-  .roomx-grid { position: absolute; inset: 12%; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(6, 1fr); gap: 8px; }
-  .roomx-grid i { border-radius: 10px; background: #fff; border: 1px solid var(--line); }
-  .roomx-grid i.r { background: var(--ink); border-color: var(--ink); }
-  .roomx-grid i.g { background: #d9d6cd; border-color: #d9d6cd; }
-  .roomx-tag { position: absolute; left: 24px; bottom: 22px; font-family: var(--display); font-size: 28px; }
-  .draft { display: inline-block; margin-top: 14px; padding: 4px 10px; border-radius: 6px; background: #fff3c4; color: #5c4a00; font-size: 12px; font-weight: 600; }
+  /* roomX screen inside the panel */
+  .tablet-stage { display: grid; place-items: center; }
+  .tablet { width: 50%; padding: 5px; border-radius: 18px; background: #121212; box-shadow: 0 0 0 1px #2a2a2a inset, 0 24px 48px -20px rgba(0,0,0,.35); }
+  .tablet video { display: block; width: 100%; border-radius: 13px; }
 
-  /* Closing CTA */
-  .close { margin: clamp(80px, 10vw, 160px) var(--pad) 0; padding: clamp(48px, 7vw, 112px) clamp(24px, 5vw, 88px); border-radius: var(--r); background: var(--soft); color: var(--ink); display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: end; }
-  .close p { margin: 20px 0 0; color: #3d3d3a; max-width: 520px; }
-  .close .ctas { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
-
-  footer { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 40px var(--pad) 48px; margin-top: 56px; border-top: 1px solid var(--line); color: var(--grey); font-size: 13px; letter-spacing: .02em; }
-  footer a { text-decoration: none; }
-  footer a:hover { color: var(--ink); }
-
-  @media (max-width: 860px) {
-    .top nav a:not(.btn) { display: none; }
-    .proof { grid-template-columns: 1fr 1fr; }
-    .proof div { padding-bottom: 8px; }
-    section.feature, .close { grid-template-columns: 1fr; }
-    section.feature.flip .media { order: 0; }
-    .media img, .media video, .roomx-card { aspect-ratio: 4 / 3; }
-    .intro { grid-template-columns: 1fr; }
-  }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-
-  .tablet-stage { border-radius: var(--r); background: var(--soft); padding: clamp(28px, 5vw, 64px); display: grid; place-items: center; }
-  .tablet { width: min(100%, 440px); padding: 6px; border-radius: 26px; background: #121212; box-shadow: 0 0 0 1px #2a2a2a inset, 0 30px 60px -20px rgba(0,0,0,.35), 0 12px 24px -12px rgba(0,0,0,.25); }
-  .tablet video { border-radius: 20px; }
-  @keyframes wbPan { from { object-position: 22% 50%; } to { object-position: 78% 50%; } }
-  .pan { object-position: 22% 50%; }
-  .pan.go { animation: wbPan 7.5s linear forwards; }
-  @media (prefers-reduced-motion: reduce) { .pan.go { animation: none; } .pan { object-position: 50% 50%; } }
-  @keyframes wbPanZ { from { transform: scale(1.3) translateX(12%); } to { transform: scale(1.3) translateX(-12%); } }
-  .pan-z { transform: scale(1.3) translateX(12%); object-position: 50% 50%; }
-  .pan-z.go { animation: wbPanZ 6s linear forwards; }
-  @media (prefers-reduced-motion: reduce) { .pan-z, .pan-z.go { animation: none; transform: none; } }
-  h1, h2, h3 { text-wrap: balance; }
-  p { text-wrap: pretty; }
-  /* Audience split */
-  .who { margin: clamp(80px, 10vw, 160px) var(--pad) 0; padding: clamp(40px, 6vw, 88px) clamp(20px, 4vw, 64px); border-radius: var(--r); background: var(--soft); }
-  .who-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; }
-  .who-head p { margin: 0; max-width: 420px; color: #3d3d3a; }
-  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
-  .card { border: 1px solid var(--line); border-radius: var(--r); padding: 32px 28px; display: flex; flex-direction: column; background: var(--paper); }
-  .card h3 { margin: 0; font-family: var(--display); font-weight: 900; font-size: 30px; letter-spacing: -.01em; }
-  .card .for { margin: 10px 0 0; color: var(--grey); font-size: 15px; }
-  .card ul { list-style: none; margin: 22px 0 28px; padding: 0; border-top: 1px solid var(--line); flex: 1; }
-  .card li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
-  .card .btn { align-self: flex-start; }
-
-  /* Spec table */
-  .spec { margin: 28px 0 0; max-width: 560px; border-top: 1px solid var(--line); }
+  /* Lists: thin lines, same everywhere */
+  .spec { margin: 28px 0 0; max-width: 540px; border-top: 1px solid var(--line); }
   .spec div { display: flex; justify-content: space-between; gap: 24px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
   .spec dt { color: var(--grey); }
   .spec dd { margin: 0; font-weight: 600; text-align: right; }
+  .nums { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; margin-top: 28px; max-width: 540px; border-top: 1px solid var(--line); }
+  .nums div { padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .nums b { display: block; font-family: var(--display); font-weight: 900; font-size: clamp(32px, 3vw, 44px); line-height: 1; }
+  .nums span { display: block; margin-top: 8px; color: var(--grey); font-size: 14px; }
 
-  /* Case */
-  .case { margin: clamp(80px, 10vw, 160px) var(--pad) 0; display: grid; grid-template-columns: 1.4fr 1fr; border-radius: var(--r); overflow: hidden; background: var(--soft); }
-  .case-media { position: relative; overflow: hidden; min-height: 420px; }
-  .case-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .case > div { padding: clamp(32px, 4vw, 64px); display: flex; flex-direction: column; justify-content: center; }
-  .case .nums { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; }
-  .case .nums b { display: block; font-family: var(--display); font-weight: 900; font-size: 44px; line-height: 1; }
-  .case .nums span { display: block; margin-top: 8px; color: var(--grey); font-size: 14px; }
+  /* Cards: same beige as the picture panels, no outlines */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+  .card { border-radius: var(--r); padding: 32px 28px; background: var(--soft); }
+  .card .for { margin: 10px 0 0; color: var(--grey); font-size: 15px; }
+  .card ul { list-style: none; margin: 22px 0 0; padding: 0; }
+  .card li, .card .does { margin: 0; padding: 13px 0; border-top: 1px solid var(--line-soft); font-size: 15px; }
+  .card .does { margin-top: 22px; }
 
-  .allies { padding: clamp(80px, 10vw, 160px) var(--pad) 0; }
-  .allies .card .does { margin: 22px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; }
+  /* Film motion on the two site photos */
+  @keyframes wbPan { from { object-position: 22% 50%; } to { object-position: 78% 50%; } }
+  .pan { object-position: 22% 50%; }
+  .pan.go { animation: wbPan 7.5s linear forwards; }
+  @keyframes wbPanZ { from { transform: scale(1.3) translateX(12%); } to { transform: scale(1.3) translateX(-12%); } }
+  .pan-z { transform: scale(1.3) translateX(12%); object-position: 50% 50%; }
+  .pan-z.go { animation: wbPanZ 6s linear forwards; }
 
+  /* Closing panel and footer */
+  main > section.close { margin: var(--space) var(--pad) 0; padding: clamp(40px, 6vw, 88px) clamp(24px, 4vw, 64px); border-radius: var(--r); background: var(--soft); grid-template-columns: 5fr 7fr; }
+  .close .ctas { margin-top: 0; flex-direction: column; align-items: flex-start; }
+  footer { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 40px var(--pad) 48px; margin-top: var(--space); border-top: 1px solid var(--line); color: var(--grey); font-size: 13px; letter-spacing: .02em; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+
+  /* Narrower screens */
+  @media (min-width: 861px) and (max-width: 1200px) {
+    .film-ctl { right: 5px; bottom: 5px; gap: 3px; }
+    .film-ctl .btn { padding: 5px 7px; font-size: 10px; }
+  }
   @media (max-width: 860px) {
-    .cards, .case, .case .nums { grid-template-columns: 1fr; }
-    .case-media { min-height: 260px; }
+    .top nav a:not(.btn) { display: none; }
+    .split, .split.left, .cards, main > section.close { grid-template-columns: 1fr; }
+    .intro { grid-template-columns: 1fr; }
+    .split { gap: 32px; }
+    .split.left > .media { order: 0; }
+    #film h2 { white-space: nowrap; font-size: min(40px, 10vw); }
+    #film h2 br { display: none; }
+  }
+  @media (max-width: 600px) {
+    .film-ctl { right: 5px; bottom: 5px; gap: 3px; }
+    .film-ctl .btn { padding: 5px 7px; font-size: 10px; }
+  }
+  @media (max-width: 480px) {
+    .brand { gap: 8px; }
+    .brand img { width: 34px; }
+    .brand span { font-size: 14px; }
+    .top .btn { padding: 9px 14px; font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .pan.go { animation: none; }
+    .pan { object-position: 50% 50%; }
+    .pan-z, .pan-z.go { animation: none; transform: none; }
   }
 </style>
 </head>
@@ -188,20 +188,23 @@
   </section>
 
   <!-- Film: plays when scrolled into view -->
-  <section class="film-wrap" id="film" aria-labelledby="film-h">
-    <h2 id="film-h">See how<br>it works.</h2>
-    <div class="film">
+  <section class="split left" id="film" aria-labelledby="film-h">
+    <div>
+      <p class="eyebrow">Wall assembly manual</p>
+      <h2 id="film-h">See how <br>it works.</h2>
+    </div>
+    <div class="media film">
       <video src="media/wall-assembly.mp4" playsinline preload="metadata" tabindex="0" aria-label="Woodbloks wall assembly manual, 2 minutes 20 seconds. Select to play or pause"></video>
       <div class="film-ctl">
         <button class="btn ghost play" type="button">Play</button>
         <button class="btn ghost sound" type="button">Turn on sound</button>
+        <button class="btn ghost full" type="button">Full screen</button>
       </div>
     </div>
   </section>
 
   <!-- 3. System -->
-  <section class="feature" id="system" aria-labelledby="system-h">
-    <div class="media"><img class="pan" src="media/assembly.webp" alt="Woodbloks walls being assembled by hand on a concrete slab" loading="lazy"></div>
+  <section class="split" id="system" aria-labelledby="system-h">
     <div>
       <p class="eyebrow">The system</p>
       <h2 id="system-h">Block by block.<br>Assembled by hand.</h2>
@@ -214,10 +217,33 @@
         <div><dt>Insulation</dt><dd>Blow-in</dd></div>
       </dl>
     </div>
+    <div class="media"><img class="pan" src="media/assembly.webp" alt="Woodbloks walls being assembled by hand on a concrete slab" loading="lazy"></div>
+  </section>
+
+  <!-- 7. roomX -->
+  <section class="split left" id="roomx" aria-labelledby="roomx-h">
+    <div>
+      <p class="eyebrow">roomX · for your buyers</p>
+      <h2 id="roomx-h">A new way of<br>planning a home.</h2>
+      <p class="lead">Your customers drag rooms onto the screen. Walls, doors and windows follow, and the floor area counts up as they plan. One click turns the layout into a Woodbloks construction, checked against the block system.</p>
+      <div class="ctas"><a class="btn ghost" href="https://roomx.woodbloks.com">Try roomX
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+    </div>
+    <div class="media tablet-stage"><div class="tablet"><video src="media/roomx-loop.mp4" autoplay muted loop playsinline preload="metadata" style="display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#fff" aria-label="roomX on screen: rooms dragged in one by one, from kitchen to office, forming a 130 m² floor plan with the floor area counted live"></video></div></div>
+  </section>
+
+  <!-- 6. Digital ID -->
+  <section class="split" id="digital-id" aria-labelledby="id-h">
+    <div>
+      <p class="eyebrow">Digital ID</p>
+      <h2 id="id-h">Every block.<br>Has a story.</h2>
+      <p class="lead">Every building block is born with a unique digital identity, connecting its origin, material data, carbon footprint and history throughout its life.</p>
+    </div>
+    <div class="media"><img src="media/digital-id-scan.jpg" alt="Installer in a white hard hat scanning a Woodbloks wall block with a phone"></div>
   </section>
 
   <!-- 4. Audiences -->
-  <section class="who" id="who" aria-labelledby="who-h">
+  <section id="who" aria-labelledby="who-h">
     <div class="who-head">
       <div><p class="eyebrow">Built for the whole team</p><h2 id="who-h">One system.<br>Three wins.</h2></div>
     </div>
@@ -251,16 +277,15 @@
         </ul>
       </article>
     </div>
-    <div class="ctas" style="margin-top:32px;display:flex;justify-content:center"><a class="btn" href="#contact">Book a meeting</a></div>
+    <div class="ctas"><a class="btn" href="#contact">Book a meeting</a></div>
   </section>
 
   <!-- 5. Pilot -->
-  <section class="case" id="pilot" aria-labelledby="pilot-h">
-    <div class="case-media"><img class="pan pan-z" src="media/build.webp" alt="Woodbloks wall shell of the pilot house on its concrete slab, at sunset" loading="lazy"></div>
+  <section class="split left" id="pilot" aria-labelledby="pilot-h">
     <div>
       <p class="eyebrow">Pilot build · Kastorvej, Denmark</p>
       <h2 id="pilot-h">One crew.<br>Two days.</h2>
-      <p class="lead" style="margin:20px 0 0;color:#3d3d3a">A 250 m² house, from cut list to wall shell. Raised by the client's own crew, with no specialist trades on site.</p>
+      <p class="lead">A 250 m² house, from cut list to wall shell. Raised by the client's own crew, with no specialist trades on site.</p>
       <div class="nums">
         <div><b>250 m²</b><span>house</span></div>
         <div><b>248</b><span>blocks</span></div>
@@ -268,46 +293,26 @@
         <div><b>2 People</b><span>no cranes or special tools</span></div>
       </div>
     </div>
-  </section>
-
-  <!-- 6. Digital ID -->
-  <section class="feature flip" id="digital-id" aria-labelledby="id-h">
-    <div class="media"><img src="media/digital-id-scan.jpg" alt="Installer in a white hard hat scanning a Woodbloks wall block with a phone" style="aspect-ratio:4/3;object-fit:cover"></div>
-    <div>
-      <p class="eyebrow">Digital ID</p>
-      <h2 id="id-h">Every block.<br>Has a story.</h2>
-      <p class="lead">Every building block is born with a unique digital identity, connecting its origin, material data, carbon footprint and history throughout its life.</p>
-    </div>
-  </section>
-
-  <!-- 7. roomX -->
-  <section class="feature" id="roomx" aria-labelledby="roomx-h">
-    <div class="tablet-stage"><div class="tablet"><video src="media/roomx-loop.mp4" autoplay muted loop playsinline preload="metadata" style="display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#fff" aria-label="roomX on screen: rooms dragged in one by one, from kitchen to office, forming a 130 m² floor plan with the floor area counted live"></video></div></div>
-    <div>
-      <p class="eyebrow">roomX · for your buyers</p>
-      <h2 id="roomx-h">A new way of<br>planning a home.</h2>
-      <p class="lead">Your customers drag rooms onto the screen. Walls, doors and windows follow, and the floor area counts up as they plan. One click turns the layout into a Woodbloks construction, checked against the block system.</p>
-      <div class="ctas"><a class="btn ghost" href="https://roomx.woodbloks.com">Try roomX
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
-    </div>
+    <div class="media"><img class="pan pan-z" src="media/build.webp" alt="Woodbloks wall shell of the pilot house on its concrete slab, at sunset" loading="lazy"></div>
   </section>
 
   <!-- Partners -->
-  <section class="allies" id="partners" aria-labelledby="partners-h">
+  <section id="partners" aria-labelledby="partners-h">
     <p class="eyebrow">Partners</p>
     <h2 id="partners-h">Built with<br>strong partners.</h2>
     <div class="cards">
       <article class="card"><h3>Artelia A/S</h3><p class="for">Engineering partner</p><p class="does">Structural engineering to Eurocode 5. LCA and EPD.</p></article>
       <article class="card"><h3>PERI Group</h3><p class="for">Supply chain partner</p><p class="does">Supplies construction grade plywood.</p></article>
-      <article class="card"><h3>Saint-Gobain</h3><p class="for">Insulation partner</p><p class="does">Certified blow-in installer network.</p></article>
+      <article class="card"><h3>Saint-Gobain Denmark A/S</h3><p class="for">Insulation partner</p><p class="does">Certified blow-in installer network.</p></article>
     </div>
   </section>
 
   <!-- 8. Contact -->
-  <section class="close" id="contact" aria-labelledby="contact-h">
+  <section class="split close" id="contact" aria-labelledby="contact-h">
     <div>
+      <p class="eyebrow">Contact</p>
       <h2 id="contact-h">Let's look at<br>your project.</h2>
-      <p>Send drawings or a brief. We come back with a block count, a price and a build programme.</p>
+      <p class="lead">Send drawings or a brief. We come back with a block count, a price and a build programme.</p>
     </div>
     <div class="ctas">
       <a class="btn" href="mailto:hello@woodbloks.com?subject=Meeting%20request">Book a meeting</a>
@@ -374,6 +379,17 @@
     soundBtn.textContent = film.muted ? 'Turn on sound' : 'Mute';
   };
   ['play', 'pause', 'volumechange'].forEach(n => film.addEventListener(n, labels));
+  // full screen keeps our own buttons; iPhones only allow it on the video itself
+  const fullBtn = document.querySelector('.film .full');
+  fullBtn.addEventListener('click', () => {
+    if (document.fullscreenElement) return document.exitFullscreen();
+    const box = document.querySelector('.film');
+    if (box.requestFullscreen) box.requestFullscreen();
+    else if (film.webkitEnterFullscreen) film.webkitEnterFullscreen();
+  });
+  document.addEventListener('fullscreenchange', () => {
+    fullBtn.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen';
+  });
   labels();
 }
 </script>
