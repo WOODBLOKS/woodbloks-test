@@ -53,9 +53,9 @@ const DA = {
 
   // roomX
   "roomX · for your buyers": "roomX · til dine kunder",
-  "A new way of": "Design din bolig",
-  "planning a home.": "hurtigere",
-  "Your customers drag rooms onto the screen. Walls, doors and windows follow, and the floor area counts up as they plan. One click turns the layout into a Woodbloks construction, checked against the block system.": "Dine kunder trækker selv rummene ind på skærmen. Vægge, døre og vinduer følger med, og kvadratmeterne tælles op undervejs. Med ét klik bliver skitsen til en Woodbloks-konstruktion, der er tjekket op mod systemet.",
+  "Design your home": "Design din bolig",
+  "online.": "online",
+  "Design your build online with roomX - an automated configurator that helps you design your house, and with one click the sketch becomes a Woodbloks construction.": "Design dit byggeri online med roomX - en automatiseret konfigurator, der hjælper dig med at designe dit hus, og med et klik bliver skitsen til en Woodbloks-konstruktion.",
   "Try roomX": "Prøv roomX",
   "roomX on screen: rooms dragged in one by one, from kitchen to office, forming a 130 m² floor plan with the floor area counted live": "roomX på skærmen: rummene trækkes ind et ad gangen, fra køkken til kontor, til en plantegning på 130 m², mens arealet tælles op",
 
@@ -109,6 +109,8 @@ const DA = {
   "Global supplier of construction grade plywood.": "Global leverandør af konstruktions-krydsfiner.",
   "Insulation partner": "Isoleringspartner",
   "Certified blow-in installer network.": "Netværk af certificerede indblæsningsfirmaer.",
+  "Production Partner Network": "Produktionspartner",
+  "Growing a network of decentralized manufacturers to provide localized delivery.": "Et voksende netværk af decentrale producenter, der leverer lokalt.",
 
   // contact and bottom of the page
   "Contact": "Kontakt",
