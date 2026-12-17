@@ -58,6 +58,7 @@ const DA = {
   "Design your build online with": "Design dit byggeri online med",
   "- an automated configurator that helps you design your house - room by room, and with one click the sketch becomes a buildable Woodbloks construction.": "- en automatiseret konfigurator, der hjælper dig med at designe dit hus - rum for rum, og med et klik bliver skitsen til en byggeklar Woodbloks-konstruktion.",
   "Try roomX": "Prøv roomX",
+  "roomX on a laptop: rooms placed one by one into a house, then built in Woodbloks blocks": "roomX på en bærbar: rummene placeres et ad gangen i et hus, som derefter bygges i Woodbloks-blokke",
   "roomX on screen: rooms dragged in one by one, from kitchen to office, forming a 130 m² floor plan with the floor area counted live": "roomX på skærmen: rummene trækkes ind et ad gangen, fra køkken til kontor, til en plantegning på 130 m², mens arealet tælles op",
 
   // digital ID
@@ -99,6 +100,7 @@ const DA = {
   "2 People": "2 mand",
   "no cranes, offcuts or special tools": "uden kran, tilskæringer eller specialværktøj",
   "Woodbloks wall shell of the pilot house on its concrete slab, at sunset": "Pilothusets Woodbloks-vægge på betondækket ved solnedgang",
+  "Position in the film": "Placering i filmen",
   "The pilot house, a long single-storey home with a dark roof, with the terrace still under construction": "Pilothuset, et langt hus i én etage med sort tag, hvor terrassen stadig er under opbygning",
 
   // partners
