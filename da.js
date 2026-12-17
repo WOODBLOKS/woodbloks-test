@@ -15,7 +15,7 @@ const DA = {
   "Main": "Hovedmenu",
 
   // top of the page
-  "Engineered wood wall system": "Vægsystem i træ",
+  "Engineered timber wall system": "Vægsystem i træ",
   "The fastest kit on the block.": "Den bedste blok på byggepladsen",
   "Fire-tested. Interlocking. Instantly load-bearing blocks.": "Brandtestede blokke, der klikker sammen. Bærende med det samme.",
   "Precision timber walls any crew can": "Præcise trævægge, som ethvert sjak",
@@ -96,7 +96,7 @@ const DA = {
   "2 days": "2 dage",
   "to raise the wall shell": "så stod væggene",
   "2 People": "2 mand",
-  "no cranes or special tools": "uden kran og specialværktøj",
+  "no cranes, offcuts or special tools": "uden kran, tilskæringer eller specialværktøj",
   "Woodbloks wall shell of the pilot house on its concrete slab, at sunset": "Pilothusets Woodbloks-vægge på betondækket ved solnedgang",
 
   // partners
