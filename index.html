@@ -84,28 +84,33 @@
   .media > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
   /* Film: sits in the same panel as the pictures */
-  .film { background: var(--paper); isolation: isolate; }
+  .film { background: var(--paper); isolation: isolate; container-type: inline-size; }
+  /* equal gaps: panel top to picture, picture to timer, time bar to panel bottom (--k = height of the timer row + bar) */
+  .film > * { --k: 47px; --cb: 30px; --g: calc(7.89cqw - var(--k) / 3); }
   /* tints the film's own paper background to the panel beige */
   .film::after { content: ""; position: absolute; inset: 0; background: #f7f6f3; mix-blend-mode: multiply; pointer-events: none; }
-  .film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--paper); cursor: pointer; }
-  .film-ctl { position: absolute; right: 10px; bottom: 30px; z-index: 1; display: flex; gap: 6px; }
+  .film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--paper); cursor: pointer; transform: translate(-1.25%, calc(-2.91cqw - var(--k) / 3)) scale(1.025); }
+  .film:fullscreen video { transform: translateX(-1.25%) scale(1.025); }
+  .film-ctl { position: absolute; right: 10px; bottom: calc(var(--g) - 11px + var(--cb)); z-index: 1; display: flex; gap: 6px; }
   /* Time bar along the bottom of the film: click or drag to jump */
-  .film-bar { --p: 0; --m: 12px; position: absolute; left: 0; right: 0; bottom: 0; height: 26px; z-index: 2; cursor: pointer; touch-action: none; outline: none; }
+  .film-bar { --p: 0; --m: 12px; position: absolute; left: 0; right: 0; bottom: calc(var(--g) - 11px); height: 26px; z-index: 2; cursor: pointer; touch-action: none; outline: none; }
   .film-bar::before { content: ""; position: absolute; left: var(--m); right: var(--m); bottom: 11px; height: 4px; border-radius: 2px; background: rgba(8,8,8,.22); transition: height .15s; }
   .film-bar .fill { position: absolute; left: var(--m); bottom: 11px; height: 4px; width: calc((100% - 2 * var(--m)) * var(--p)); border-radius: 2px; background: var(--ink); transition: height .15s; }
   .film-bar .knob { position: absolute; left: calc(var(--m) + (100% - 2 * var(--m)) * var(--p)); bottom: 7px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--ink); transition: transform .15s; }
   .film-bar:hover::before, .film-bar:hover .fill { height: 6px; }
   .film-bar:hover .knob, .film-bar:focus-visible .knob { transform: scale(1.35); }
   .film-bar:focus-visible::before { box-shadow: 0 0 0 2px rgba(8,8,8,.45); }
-  .film-time { position: absolute; left: 10px; bottom: 30px; z-index: 1; padding: 5px 9px; border-radius: 999px; background: rgba(250,248,242,.9); color: var(--ink); font: 600 12px/1 var(--body); font-variant-numeric: tabular-nums; pointer-events: none; }
-  .film-ctl .btn { padding: 7px 11px; font-size: 12px; background: #e4e0d4; border-color: #e4e0d4; color: var(--ink); }
+  .film-time { position: absolute; left: 10px; bottom: calc(var(--g) - 11px + var(--cb)); z-index: 1; padding: 5px 9px; border-radius: 999px; background: #e4e0d4; color: var(--ink); font: 600 12px/1 var(--body); font-variant-numeric: tabular-nums; pointer-events: none; }
+  .film-ctl .btn { width: 28px; height: 28px; padding: 0; background: #e4e0d4; border-color: #e4e0d4; color: var(--ink); }
+  .film-ctl .btn svg { width: 14px; height: 14px; }
   .film:fullscreen { aspect-ratio: auto; height: 100%; border-radius: 0; }
   .film:fullscreen .film-ctl { right: 24px; bottom: 44px; gap: 8px; }
   .film:fullscreen .film-time { left: 24px; bottom: 44px; font-size: 14px; }
-  .film:fullscreen .film-bar { --m: 24px; height: 34px; }
+  .film:fullscreen .film-bar { --m: 24px; height: 34px; bottom: 0; }
   .film:fullscreen .film-bar::before, .film:fullscreen .film-bar .fill { bottom: 15px; }
   .film:fullscreen .film-bar .knob { bottom: 11px; }
-  .film:fullscreen .film-ctl .btn { padding: 10px 16px; font-size: 14px; }
+  .film:fullscreen .film-ctl .btn { width: 38px; height: 38px; }
+  .film:fullscreen .film-ctl .btn svg { width: 18px; height: 18px; }
 
   /* roomX screen inside the panel */
   .tablet-stage { display: grid; place-items: center; }
@@ -162,9 +167,11 @@
 
   /* Narrower screens */
   @media (min-width: 861px) and (max-width: 1200px) {
-    .film-ctl { right: 5px; bottom: 26px; gap: 3px; }
-    .film-time { left: 5px; bottom: 26px; padding: 4px 7px; font-size: 10px; }
-    .film-ctl .btn { padding: 5px 7px; font-size: 10px; }
+    .film > * { --k: 39px; --cb: 26px; }
+    .film-ctl { right: 5px; gap: 3px; }
+    .film-time { left: 5px; padding: 4px 7px; font-size: 10px; }
+    .film-ctl .btn { width: 24px; height: 24px; }
+    .film-ctl .btn svg { width: 12px; height: 12px; }
   }
   @media (max-width: 860px) {
     .top nav a:not(.btn) { display: none; }
@@ -177,9 +184,11 @@
     #film h2 br { display: none; }
   }
   @media (max-width: 600px) {
-    .film-ctl { right: 5px; bottom: 26px; gap: 3px; }
-    .film-time { left: 5px; bottom: 26px; padding: 4px 7px; font-size: 10px; }
-    .film-ctl .btn { padding: 5px 7px; font-size: 10px; }
+    .film > * { --k: 39px; --cb: 26px; }
+    .film-ctl { right: 5px; gap: 3px; }
+    .film-time { left: 5px; padding: 4px 7px; font-size: 10px; }
+    .film-ctl .btn { width: 24px; height: 24px; }
+    .film-ctl .btn svg { width: 12px; height: 12px; }
   }
   @media (max-width: 480px) {
     .brand { gap: 10px; }
@@ -255,9 +264,9 @@
       <span class="film-time">0:00 / 0:00</span>
       <div class="film-bar" role="slider" tabindex="0" aria-label="Position in the film" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="fill"></span><span class="knob"></span></div>
       <div class="film-ctl">
-        <button class="btn ghost play" type="button">Play</button>
-        <button class="btn ghost sound" type="button">Turn on sound</button>
-        <button class="btn ghost full" type="button">Full screen</button>
+        <button class="btn ghost play" type="button"></button>
+        <button class="btn ghost sound" type="button"></button>
+        <button class="btn ghost full" type="button"></button>
       </div>
     </div>
   </section>
@@ -276,7 +285,7 @@
         <div><dt>Insulation</dt><dd>Blow-in</dd></div>
       </dl>
     </div>
-    <div class="media"><img class="pan" src="media/assembly.webp" alt="Woodbloks walls being assembled by hand on a concrete slab" loading="lazy"></div>
+    <div class="media"><img class="pan pan-z" src="media/assembly.webp" alt="Woodbloks walls being assembled by hand on a concrete slab" loading="lazy"></div>
   </section>
 
   <!-- 7. roomX -->
@@ -288,7 +297,7 @@
       <div class="ctas"><a class="btn ghost" href="https://roomx.woodbloks.com">Try roomX
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
     </div>
-    <div class="media tablet-stage"><div class="laptop"><div class="lid"><video src="media/roomx-tour-laptop.mp4" autoplay muted loop playsinline preload="metadata" aria-label="roomX on a laptop: rooms placed one by one into a house, then built in Woodbloks blocks"></video></div><div class="base"></div></div></div>
+    <div class="media tablet-stage"><div class="laptop"><div class="lid"><video src="media/roomx-tour-laptop-2.mp4" autoplay muted loop playsinline preload="metadata" aria-label="roomX on a laptop: rooms placed one by one into a house, then built in Woodbloks blocks"></video></div><div class="base"></div></div></div>
   </section>
 
   <!-- 6. Digital ID -->
@@ -439,9 +448,24 @@
     play();
   });
   const T = s => window.wbT ? wbT(s) : s;
+  // the buttons show icons; the words go to screen readers and the hover tip
+  const svg = d => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+  const ICON = {
+    play: svg('<polygon points="7 4 20 12 7 20 7 4" fill="currentColor"/>'),
+    pause: svg('<rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor"/><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor"/>'),
+    soundOff: svg('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>'),
+    soundOn: svg('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/>'),
+    full: svg('<polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><polyline points="21 15 21 21 15 21"/><polyline points="3 9 3 3 9 3"/>'),
+    exitFull: svg('<polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><polyline points="14 20 14 14 20 14"/><polyline points="10 4 10 10 4 10"/>')
+  };
+  const setBtn = (btn, icon, words) => {
+    if (btn.dataset.icon !== icon) { btn.innerHTML = ICON[icon]; btn.dataset.icon = icon; }
+    btn.setAttribute('aria-label', T(words));
+    btn.title = T(words);
+  };
   const labels = () => {
-    playBtn.textContent = T(film.paused ? 'Play' : 'Pause');
-    soundBtn.textContent = T(film.muted ? 'Turn on sound' : 'Mute');
+    setBtn(playBtn, film.paused ? 'play' : 'pause', film.paused ? 'Play' : 'Pause');
+    setBtn(soundBtn, film.muted ? 'soundOff' : 'soundOn', film.muted ? 'Turn on sound' : 'Mute');
   };
   ['play', 'pause', 'volumechange'].forEach(n => film.addEventListener(n, labels));
   // full screen keeps our own buttons; iPhones only allow it on the video itself
@@ -482,7 +506,7 @@
     if (box.requestFullscreen) box.requestFullscreen();
     else if (film.webkitEnterFullscreen) film.webkitEnterFullscreen();
   });
-  const fullLabel = () => { fullBtn.textContent = T(document.fullscreenElement ? 'Exit full screen' : 'Full screen'); };
+  const fullLabel = () => { const on = !!document.fullscreenElement; setBtn(fullBtn, on ? 'exitFull' : 'full', on ? 'Exit full screen' : 'Full screen'); };
   document.addEventListener('fullscreenchange', fullLabel);
   document.addEventListener('wb-lang', () => { labels(); fullLabel(); });
   labels();
