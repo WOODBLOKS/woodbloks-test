@@ -56,7 +56,7 @@ const DA = {
   "Design your home": "Design din bolig",
   "online.": "online",
   "Design your build online with": "Design dit byggeri online med",
-  "- an automated configurator that helps you design your house, and with one click the sketch becomes a buildable Woodbloks construction.": "- en automatiseret konfigurator, der hjælper dig med at designe dit hus, og med et klik bliver skitsen til en byggeklar Woodbloks-konstruktion.",
+  "- an automated configurator that helps you design your house - room by room, and with one click the sketch becomes a buildable Woodbloks construction.": "- en automatiseret konfigurator, der hjælper dig med at designe dit hus - rum for rum, og med et klik bliver skitsen til en byggeklar Woodbloks-konstruktion.",
   "Try roomX": "Prøv roomX",
   "roomX on screen: rooms dragged in one by one, from kitchen to office, forming a 130 m² floor plan with the floor area counted live": "roomX på skærmen: rummene trækkes ind et ad gangen, fra køkken til kontor, til en plantegning på 130 m², mens arealet tælles op",
 
