@@ -99,6 +99,7 @@ const DA = {
   "2 People": "2 mand",
   "no cranes, offcuts or special tools": "uden kran, tilskæringer eller specialværktøj",
   "Woodbloks wall shell of the pilot house on its concrete slab, at sunset": "Pilothusets Woodbloks-vægge på betondækket ved solnedgang",
+  "The pilot house, a long single-storey home with a dark roof, with the terrace still under construction": "Pilothuset, et langt hus i én etage med sort tag, hvor terrassen stadig er under opbygning",
 
   // partners
   "Partners": "Partnere",
