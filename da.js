@@ -27,7 +27,7 @@ const DA = {
   "Wall assembly manual": "Montagevejledning",
   "See how": "Sådan",
   "it works.": "virker det",
-  "From foundation to roof in 8 steps.": "Fra fundament til tag i 8 trin.",
+  "From foundation to roof in 8 steps. Each step is shown block by block, so your own crew can follow along and raise the walls without specialist trades.": "Fra fundament til tag i 8 trin. Hvert trin vises blok for blok, så jeres eget sjak kan følge med og rejse væggene uden specialhåndværkere.",
   "Woodbloks wall assembly manual, 2 minutes 20 seconds. Select to play or pause": "Woodbloks montagevejledning for vægge, 2 minutter og 20 sekunder. Tryk for at afspille eller sætte på pause",
   "Play": "Afspil",
   "Pause": "Pause",
@@ -53,8 +53,8 @@ const DA = {
 
   // roomX
   "roomX · from floor plan to instant build": "roomX · fra plantegning til byggeri på et øjeblik",
-  "Design your home": "Design din bolig",
-  "online.": "online",
+  "Create your house": "Tegn dit hus",
+  "with AI.": "med AI",
   "Design your build online with": "Design dit byggeri online med",
   "- an automated configurator that helps you design your house - room by room, and with one click the sketch becomes a buildable Woodbloks construction.": "- en automatiseret konfigurator, der hjælper dig med at designe dit hus - rum for rum, og med et klik bliver skitsen til en byggeklar Woodbloks-konstruktion.",
   "Try roomX": "Prøv roomX",
