@@ -9,7 +9,7 @@ const DA = {
   // top bar
   "System": "Systemet",
   "Who it's for": "For hvem",
-  "Pilot": "Pilotprojekt",
+  "Build": "Byggeri",
   "Book a meeting": "Book et møde",
   "Woodbloks, back to top": "Woodbloks, til toppen",
   "Main": "Hovedmenu",
@@ -17,7 +17,7 @@ const DA = {
   // top of the page
   "Engineered timber wall system": "Vægsystem i træ",
   "The fastest kit on the block.": "Den bedste blok på byggepladsen",
-  "Fire-tested. Interlocking. Instantly load-bearing blocks.": "Brandtestede blokke, der klikker sammen. Bærende med det samme.",
+  "Fire-tested. Interlocking. Instant load‑bearing blocks.": "Brandtestede blokke, der klikker sammen. Bærende med det samme.",
   "Precision timber walls any crew can": "Præcise trævægge, som ethvert sjak",
   "assemble by hand.": "selv kan samle.",
   "See how it works": "Sådan virker det",
@@ -48,6 +48,7 @@ const DA = {
   "Block sizes": "Blokstørrelser",
   "Block weight": "Vægt pr. blok",
   "Insulation": "Isolering",
+  "Blow-in insulation": "Indblæst isolering",
   "Blow-in": "Indblæst",
   "Woodbloks walls being assembled by hand on a concrete slab": "Woodbloks-vægge samles på et betondæk",
 
@@ -70,7 +71,7 @@ const DA = {
 
   // the three cards
   "Built for the whole team": "Til hele teamet",
-  "Three trades.": "Tre fag.",
+  "Built for the industry.": "Bygget til fagene.",
   "Zero gaps.": "Ingen gråzoner",
   "3D plugin": "3D-plugin",
   "Structural simulation": "Statisk simulering",
@@ -84,15 +85,15 @@ const DA = {
   "Load-bearing walls, engineered to Eurocode 5.": "Bærende vægge efter Eurocode 5.",
   "3 Storey structural capacity": "Bæreevne til 3 etager",
   "Fire tested at DBI. Classification pending": "Brandtestet hos DBI. Afventer klassificering",
-  "Preliminary report generated from roomX": "roomX laver en foreløbig rapport",
+  "Structural data automation": "Automatisering af statiske data",
   "Contractors": "Entreprenører",
-  "Fixed price per block - full documentation.": "Fast pris pr. blok - fuld dokumentation.",
+  "Full building record.": "Fuld bygningsdokumentation.",
   "Wall shell up in days, not weeks": "Væggene står på dage, ikke uger",
   "Integrated installation channels - no rework": "Indbyggede installationskanaler - intet efterarbejde",
   "On budget - price known from the plan": "Budgettet holder - prisen kendes fra tegningen",
 
   // pilot
-  "Pilot build · Kastorvej, Denmark": "Pilotprojekt · Kastorvej, Danmark",
+  "Build · Kastorvej, Denmark": "Byggeri · Kastorvej, Danmark",
   "One crew.": "Ét sjak.",
   "Two days.": "To dage",
   "A 250 m² house, from cut list to wall shell. Raised by the client's own crew, with no specialist trades on site.": "Et hus på 250 m², fra skæreliste til færdige vægge. Bygherrens eget sjak rejste dem - uden specialhåndværkere på pladsen.",
@@ -102,13 +103,13 @@ const DA = {
   "to raise the wall shell": "så stod væggene",
   "2 People": "2 mand",
   "no cranes, offcuts or special tools": "uden kran, tilskæringer eller specialværktøj",
-  "Woodbloks wall shell of the pilot house on its concrete slab, at sunset": "Pilothusets Woodbloks-vægge på betondækket ved solnedgang",
+  "Woodbloks wall shell of the house on its concrete slab, at sunset": "Husets Woodbloks-vægge på betondækket ved solnedgang",
   "Position in the film": "Placering i filmen",
-  "The pilot house, a long single-storey home with a dark roof, with the terrace still under construction": "Pilothuset, et langt hus i én etage med sort tag, hvor terrassen stadig er under opbygning",
+  "The house, a long single-storey home with a dark roof, with the terrace still under construction": "Huset, et langt hus i én etage med sort tag, hvor terrassen stadig er under opbygning",
 
   // partners
   "Partners": "Partnere",
-  "Built with": "Vi bygger med",
+  "Supported by": "Bakket op af",
   "strong partners.": "stærke partnere",
   "Engineering partner": "Ingeniørpartner",
   "Structure and fire - Eurocode 5.": "Statik og brand - Eurocode 5.",
