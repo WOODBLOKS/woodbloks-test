@@ -131,6 +131,13 @@
   .card .does { margin-top: 22px; }
   #partners .cards { grid-template-columns: repeat(4, 1fr); }
   @media (max-width: 1100px) { #partners .cards { grid-template-columns: repeat(2, 1fr); } }
+  /* partner cards and the three trade cards: green top with a white title (Nicolas 18 Dec) */
+  #partners .card h3, #who .card h3 { margin: -32px -28px 0; padding: 26px 28px 24px; background: var(--green); color: #fff; border-radius: var(--r) var(--r) 0 0; }
+  #partners .card .does { margin-top: 0; padding-top: 22px; border-top: 0; }
+  #who .card .for { margin-top: 22px; }
+  #partners .card h3, #who .card h3 { white-space: nowrap; }
+  /* four narrow cards in a row: keep every title on one line */
+  @media (min-width: 1101px) and (max-width: 1250px) { #partners .card h3 { font-size: 1.6vw; } }
 
   /* Exterior wall: laid out like Nicolas' slide, sized like the other sections - text, layers and ratings left, the 3D wall in a 4:3 space on the page paper */
   .layers { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 8px; }
@@ -153,18 +160,32 @@
 
   /* Data flow through the three cards: a point at the bottom middle of each card, joined card to card by one line, two data blocks feeding into the engineer and back (wide screens only) */
   #who .card { display: flex; flex-direction: column; }
+  /* the three trade cards share their rows, so subtitles, lists and the flow line stay level even when a line wraps */
+  @supports (grid-template-rows: subgrid) {
+    #who .card { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+    #who .card-flow { margin-top: 0; align-self: end; }
+  }
   .card-flow { position: relative; margin-top: auto; padding-top: 30px; height: 70px; box-sizing: content-box; }
   .card-flow .cf-label { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; text-align: center; font: 600 13px/18px var(--body); color: var(--green); }
   .card-flow .dot { position: absolute; left: calc(50% - 8px); bottom: 39px; z-index: 2; width: 16px; height: 16px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 5px var(--soft); }
-  .card-flow .dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--green); animation: wbPing .8s ease-out infinite; }
+  .card-flow .dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--green); opacity: 0; animation: wbPingOnce 4.8s ease-out infinite; animation-delay: -0.3s; }
+  /* each point pulses once when a light streak reaches it: architect and contractor at the start of the 4.8 s round trip, the engineer halfway (2.4 s); each pulse starts 0.3 s early because the dot slows softly into the point and looks landed just before it is */
+  #who .card:nth-child(2) .card-flow .dot::after { animation-delay: -2.7s; }
+  @keyframes wbPingOnce { 0% { transform: scale(1); opacity: .9; } 18% { transform: scale(2.6); opacity: 0; } 100% { transform: scale(2.6); opacity: 0; } }
   /* from this card's middle to the next card's middle: half of each card + its side padding + the 16px gap */
   .card-flow .seg { position: absolute; left: 50%; bottom: 46px; z-index: 1; width: calc(100% + 72px); height: 2px; background: rgba(59,86,67,.2); }
   .card-flow .seg::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, var(--green) 0 6px, transparent 6px 14px); opacity: .45; animation: wbDash .9s linear infinite; }
-  /* two data blocks: one from the architect, one from the contractor, both feed into the engineer at the same moment and go back out */
-  .card-flow .seg b { position: absolute; top: 50%; left: 0; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 2px; background: var(--green); animation: wbIn 2.4s ease-in-out infinite alternate; }
-  #who .card:nth-child(2) .card-flow .seg b { animation-name: wbInBack; }
-  @keyframes wbIn { from { left: 0; } to { left: 100%; } }
-  @keyframes wbInBack { from { left: 100%; } to { left: 0; } }
+  /* two data dots: one from the architect, one from the contractor; both reach the engineer at the same moment and go back out (4.8 s round trip) */
+  /* each dot is a plain green dot with a tail that trails behind it, pointing the way the data flows */
+  .card-flow .seg b { position: absolute; top: 50%; left: 0; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--green); animation: wbOut 4.8s infinite; }
+  .card-flow .seg b::before { content: ""; position: absolute; right: 50%; top: 50%; width: 40px; height: 4px; margin-top: -2px; border-radius: 2px; background: linear-gradient(90deg, rgba(59,86,67,0), rgba(59,86,67,.55)); animation: wbTail 2.4s ease-in-out infinite; }
+  #who .card:nth-child(2) .card-flow .seg b { animation-name: wbBack; }
+  /* architect side: to the engineer (tail behind, on the left), then back (tail flips to the right) */
+  @keyframes wbOut { 0% { left: 0; transform: scaleX(1); animation-timing-function: ease-in-out; } 50% { left: 100%; transform: scaleX(1); } 50.01% { left: 100%; transform: scaleX(-1); animation-timing-function: ease-in-out; } 100% { left: 0; transform: scaleX(-1); } }
+  /* contractor side: to the engineer (moving left, tail on the right), then back */
+  @keyframes wbBack { 0% { left: 100%; transform: scaleX(-1); animation-timing-function: ease-in-out; } 50% { left: 0; transform: scaleX(-1); } 50.01% { left: 0; transform: scaleX(1); animation-timing-function: ease-in-out; } 100% { left: 100%; transform: scaleX(1); } }
+  /* the tail is longest mid-way, where the dot is fastest, and fades as the dot slows into a point */
+  @keyframes wbTail { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
   @keyframes wbDash { to { background-position: 14px 0; } }
   @keyframes wbPing { from { transform: scale(1); opacity: .7; } to { transform: scale(2.6); opacity: 0; } }
   /* cards stacked (phone): no data flow at all */
@@ -399,9 +420,9 @@
     <p class="eyebrow">Partners</p>
     <h2 id="partners-h">Built with<br>strong partners.</h2>
     <div class="cards">
-      <article class="card"><h3>Production Network</h3><p class="does">Growing a network of decentralized manufacturers to provide localized delivery.</p></article>
+      <article class="card"><h3>Production Network</h3><p class="does">Decentralized manufacturers delivering locally.</p></article>
       <article class="card"><h3>Supply chain partner</h3><p class="does">Global supplier of construction grade plywood.</p></article>
-      <article class="card"><h3>Engineering partner</h3><p class="does">Structural engineering to Eurocode 5.</p></article>
+      <article class="card"><h3>Engineering partner</h3><p class="does">Structure and fire - Eurocode 5.</p></article>
       <article class="card"><h3>Insulation network</h3><p class="does">Certified blow-in installer network.</p></article>
     </div>
   </section>
@@ -409,7 +430,7 @@
   <!-- Exterior wall: Nicolas' technical section (7 layers, U 0.14, 350 mm); text on the page, the 3D wall as a picture -->
   <section class="split" id="wall" aria-labelledby="wall-h">
     <div>
-      <p class="eyebrow">Technical section</p>
+      <p class="eyebrow">Technical cross section</p>
       <h2 id="wall-h">The exterior wall</h2>
       <p class="lead">350 mm, outside to inside.</p>
       <ol class="layers">
@@ -427,7 +448,7 @@
         <div style="--v: 10%"><p class="eyebrow">Heat protection</p><div class="val"><b>13.5</b> <em>h</em></div><span>Phase shift</span><i class="bar"></i><small><span>excellent</span><span>insufficient</span></small></div>
       </div>
     </div>
-    <div class="media wall-3d"><img src="media/exterior-wall-3d.png?v=3" width="692" height="672" loading="lazy" alt="3D section of the Woodbloks exterior wall with its 7 layers numbered, from the cladding outside to the gypsum board inside"></div>
+    <div class="media wall-3d"><img src="media/exterior-wall-3d.png?v=5" width="692" height="672" loading="lazy" alt="3D section of the Woodbloks exterior wall with its 7 layers numbered, from the cladding outside to the gypsum board inside"></div>
   </section>
 
   <!-- 8. Contact -->
@@ -451,7 +472,7 @@
   <span><span class="bit"><a href="mailto:hello@woodbloks.com">hello@woodbloks.com</a></span><span class="sep"> · </span><span class="bit"><a href="tel:+4520336911">+45 20 33 69 11</a></span></span>
 </footer>
 
-<script src="da.js?v=46"></script>
+<script src="da.js?v=52"></script>
 <script>
 {
   const io = new IntersectionObserver(es => es.forEach(e => {
