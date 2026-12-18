@@ -53,7 +53,7 @@ const DA = {
 
   // roomX
   "roomX · from floor plan to instant build": "roomX · fra plantegning til byggeri på et øjeblik",
-  "Create your house": "Tegn dit hus",
+  "Design your home": "Tegn dit hus",
   "with AI.": "med AI",
   "Design your build online with": "Design dit byggeri online med",
   "- an automated configurator that helps you design your house - room by room, and with one click the sketch becomes a buildable Woodbloks construction.": "- en automatiseret konfigurator, der hjælper dig med at designe dit hus - rum for rum, og med et klik bliver skitsen til en byggeklar Woodbloks-konstruktion.",
