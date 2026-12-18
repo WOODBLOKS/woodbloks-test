@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="media/favicon.png">
 <style>
   @font-face { font-family: 'WB Satoshi Black'; src: url('media/satoshi-black.woff2') format('woff2'); font-weight: 900; font-display: swap; }
+  @font-face { font-family: 'WB Satoshi'; src: url('media/satoshi-light.woff2') format('woff2'); font-weight: 300; font-display: swap; }
   @font-face { font-family: 'WB Satoshi'; src: url('media/satoshi-regular.otf') format('opentype'); font-weight: 400 500; font-display: swap; }
   @font-face { font-family: 'WB Satoshi'; src: url('media/satoshi-bold.otf') format('opentype'); font-weight: 600 800; font-display: swap; }
   :root {
@@ -131,6 +132,44 @@
   #partners .cards { grid-template-columns: repeat(4, 1fr); }
   @media (max-width: 1100px) { #partners .cards { grid-template-columns: repeat(2, 1fr); } }
 
+  /* Exterior wall: laid out like Nicolas' slide, sized like the other sections - text, layers and ratings left, the 3D wall in a 4:3 space on the page paper */
+  .layers { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 8px; }
+  .layers li { display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 1.2; }
+  .layers i { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--green); color: #f7f7f3; font: 600 11px/22px var(--body); font-style: normal; text-align: center; }
+  .layers span { margin-left: -5px; color: #8f8d88; font-size: 13px; font-weight: 300; }
+  .layers span::before { content: "•"; margin-right: 5px; font-size: 10px; vertical-align: 1px; }
+  .rate { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 28px; max-width: 540px; }
+  .rate .eyebrow { margin: 0 0 8px; font-size: 10px; letter-spacing: .1em; white-space: nowrap; }
+  .rate .val { white-space: nowrap; }
+  .rate b { font-family: var(--display); font-weight: 900; font-size: clamp(24px, 2.2vw, 32px); line-height: 1; letter-spacing: -.02em; }
+  .rate em { font-style: normal; font-weight: 600; font-size: 13px; color: var(--grey); }
+  .rate > div > span { display: block; margin-top: 4px; color: var(--grey); font-size: 13px; }
+  .rate .bar { display: block; position: relative; height: 5px; margin-top: 12px; background: repeating-linear-gradient(90deg, var(--line-soft) 0 10px, transparent 10px 13px); border-radius: 3px; }
+  .rate .bar::before { content: ""; position: absolute; left: 0; top: -1px; bottom: -1px; width: var(--v); background: var(--green); clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 50%, calc(100% - 5px) 100%, 0 100%); }
+  .rate small { display: flex; justify-content: space-between; gap: 6px; margin-top: 6px; font-size: 10px; color: var(--grey); }
+  .rate small span:first-child { color: var(--green); font-weight: 600; }
+  .wall-3d img { position: absolute; inset: 5%; width: 90%; height: 90%; object-fit: contain; mix-blend-mode: multiply; }
+  @media (max-width: 600px) { .rate { grid-template-columns: 1fr; gap: 28px; } }
+
+  /* Data flow through the three cards: a point at the bottom middle of each card, joined card to card by one line, two data blocks feeding into the engineer and back (wide screens only) */
+  #who .card { display: flex; flex-direction: column; }
+  .card-flow { position: relative; margin-top: auto; padding-top: 30px; height: 70px; box-sizing: content-box; }
+  .card-flow .cf-label { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; text-align: center; font: 600 13px/18px var(--body); color: var(--green); }
+  .card-flow .dot { position: absolute; left: calc(50% - 8px); bottom: 39px; z-index: 2; width: 16px; height: 16px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 5px var(--soft); }
+  .card-flow .dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--green); animation: wbPing .8s ease-out infinite; }
+  /* from this card's middle to the next card's middle: half of each card + its side padding + the 16px gap */
+  .card-flow .seg { position: absolute; left: 50%; bottom: 46px; z-index: 1; width: calc(100% + 72px); height: 2px; background: rgba(59,86,67,.2); }
+  .card-flow .seg::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, var(--green) 0 6px, transparent 6px 14px); opacity: .45; animation: wbDash .9s linear infinite; }
+  /* two data blocks: one from the architect, one from the contractor, both feed into the engineer at the same moment and go back out */
+  .card-flow .seg b { position: absolute; top: 50%; left: 0; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 2px; background: var(--green); animation: wbIn 2.4s ease-in-out infinite alternate; }
+  #who .card:nth-child(2) .card-flow .seg b { animation-name: wbInBack; }
+  @keyframes wbIn { from { left: 0; } to { left: 100%; } }
+  @keyframes wbInBack { from { left: 100%; } to { left: 0; } }
+  @keyframes wbDash { to { background-position: 14px 0; } }
+  @keyframes wbPing { from { transform: scale(1); opacity: .7; } to { transform: scale(2.6); opacity: 0; } }
+  /* cards stacked (phone): no data flow at all */
+  @media (max-width: 860px) { .card-flow { display: none; } }
+
   /* Film motion on the two site photos */
   @keyframes wbPan { from { object-position: 22% 50%; } to { object-position: 78% 50%; } }
   .pan { object-position: 22% 50%; }
@@ -204,6 +243,8 @@
     .pan.go { animation: none; }
     .pan { object-position: 50% 50%; }
     .pan-z, .pan-z.go { animation: none; transform: none; }
+    .card-flow .seg::before, .card-flow .dot::after { animation: none; }
+    .card-flow .seg b { display: none; }
   }
 </style>
 </head>
@@ -297,7 +338,7 @@
   <!-- 4. Audiences -->
   <section id="who" aria-labelledby="who-h">
     <div class="who-head">
-      <div><p class="eyebrow">Built for the whole team</p><h2 id="who-h">One system.<br>Three wins.</h2></div>
+      <div><p class="eyebrow">Built for the whole team</p><h2 id="who-h">Three trades.<br>Zero gaps.</h2></div>
     </div>
     <div class="cards">
       <article class="card" aria-labelledby="c-arch">
@@ -308,6 +349,7 @@
           <li>Automated building data and documentation</li>
           <li>3D plugin with real blocks - priced as you draw</li>
         </ul>
+        <div class="card-flow"><span class="dot" aria-hidden="true"></span><i class="seg" aria-hidden="true"><b></b></i><span class="cf-label">3D plugin</span></div>
       </article>
       <article class="card" aria-labelledby="c-eng">
         <h3 id="c-eng">Engineers</h3>
@@ -317,15 +359,17 @@
           <li>Fire tested at DBI. Classification pending</li>
           <li>Preliminary report generated from roomX</li>
         </ul>
+        <div class="card-flow"><span class="dot" aria-hidden="true"></span><i class="seg" aria-hidden="true"><b></b></i><span class="cf-label">Structural simulation</span></div>
       </article>
       <article class="card" aria-labelledby="c-dev">
         <h3 id="c-dev">Contractors</h3>
-        <p class="for">Fixed price per block.</p>
+        <p class="for">Fixed price per block - full documentation.</p>
         <ul>
           <li>Wall shell up in days, not weeks</li>
           <li>Integrated installation channels - no rework</li>
           <li>On budget - price known from the plan</li>
         </ul>
+        <div class="card-flow"><span class="dot" aria-hidden="true"></span><span class="cf-label">Assembly instructions</span></div>
       </article>
     </div>
     <div class="ctas"><a class="btn" href="#contact">Book a meeting</a></div>
@@ -355,11 +399,35 @@
     <p class="eyebrow">Partners</p>
     <h2 id="partners-h">Built with<br>strong partners.</h2>
     <div class="cards">
-      <article class="card"><h3>Production Partner Network</h3><p class="does">Growing a network of decentralized manufacturers to provide localized delivery.</p></article>
+      <article class="card"><h3>Production Network</h3><p class="does">Growing a network of decentralized manufacturers to provide localized delivery.</p></article>
       <article class="card"><h3>Supply chain partner</h3><p class="does">Global supplier of construction grade plywood.</p></article>
-      <article class="card"><h3>Engineering partner</h3><p class="does">Structural engineering to Eurocode 5. LCA and EPD.</p></article>
-      <article class="card"><h3>Insulation partner</h3><p class="does">Certified blow-in installer network.</p></article>
+      <article class="card"><h3>Engineering partner</h3><p class="does">Structural engineering to Eurocode 5.</p></article>
+      <article class="card"><h3>Insulation network</h3><p class="does">Certified blow-in installer network.</p></article>
     </div>
+  </section>
+
+  <!-- Exterior wall: Nicolas' technical section (7 layers, U 0.14, 350 mm); text on the page, the 3D wall as a picture -->
+  <section class="split" id="wall" aria-labelledby="wall-h">
+    <div>
+      <p class="eyebrow">Technical section</p>
+      <h2 id="wall-h">The exterior wall</h2>
+      <p class="lead">350 mm, outside to inside.</p>
+      <ol class="layers">
+        <li><i>7</i>Exterior cladding<span>21 mm</span></li>
+        <li><i>6</i>Rear ventilated cavity<span>19 mm</span></li>
+        <li><i>5</i>Breather membrane<span>1 mm</span></li>
+        <li><i>4</i>WISA Spruce Plywood<span>18 mm</span></li>
+        <li><i>3</i>Insulation<span>264 mm</span></li>
+        <li><i>2</i>WISA Spruce Plywood<span>18 mm</span></li>
+        <li><i>1</i>Gypsum board<span>9 mm</span></li>
+      </ol>
+      <div class="rate">
+        <div style="--v: 30%"><p class="eyebrow">Thermal protection</p><div class="val"><b>0.14</b> <em>W/m²K</em></div><span>U-value</span><i class="bar"></i><small><span>excellent</span><span>insufficient</span></small></div>
+        <div style="--v: 22%"><p class="eyebrow">Moisture proofing</p><div class="val"><b>20</b> <em>days</em></div><span>Drying time</span><i class="bar"></i><small><span>excellent</span><span>insufficient</span></small></div>
+        <div style="--v: 10%"><p class="eyebrow">Heat protection</p><div class="val"><b>13.5</b> <em>h</em></div><span>Phase shift</span><i class="bar"></i><small><span>excellent</span><span>insufficient</span></small></div>
+      </div>
+    </div>
+    <div class="media wall-3d"><img src="media/exterior-wall-3d.png?v=3" width="692" height="672" loading="lazy" alt="3D section of the Woodbloks exterior wall with its 7 layers numbered, from the cladding outside to the gypsum board inside"></div>
   </section>
 
   <!-- 8. Contact -->
@@ -383,7 +451,7 @@
   <span><span class="bit"><a href="mailto:hello@woodbloks.com">hello@woodbloks.com</a></span><span class="sep"> · </span><span class="bit"><a href="tel:+4520336911">+45 20 33 69 11</a></span></span>
 </footer>
 
-<script src="da.js?v=28"></script>
+<script src="da.js?v=44"></script>
 <script>
 {
   const io = new IntersectionObserver(es => es.forEach(e => {
