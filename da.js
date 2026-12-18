@@ -76,7 +76,7 @@ const DA = {
   "Structural simulation": "Statisk simulering",
   "Assembly instructions": "Montagevejledning",
   "Architects": "Arkitekter",
-  "Design freedom on a 30 cm grid.": "Tegn frit i et 30 cm-modul.",
+  "Design freely on a 30 cm grid - live data.": "Tegn frit i et 30 cm-modul - data i realtid.",
   "Modular design - endless configurations": "Modulopbygget - uendelige designmuligheder",
   "Automated building data and documentation": "Automatisk dokumentation og byggedata",
   "3D plugin with real blocks - priced as you draw": "3D-plugin med rigtige blokke og priser",
